@@ -1,0 +1,82 @@
+/* YuKAS DS — animações
+   Linguagem de movimento: fluida como água (Aqua Splash) — sobe suave,
+   sem bounce exagerado. Progressive enhancement: o conteúdo nasce visível
+   no HTML (crawler/leitor de tela); a animação só entra via JS (.ak-anim)
+   e some por completo com prefers-reduced-motion. */
+:root{
+  --ease-fluid:cubic-bezier(.22,.9,.28,1);
+  --duration-reveal:640ms;
+  --stagger:90ms;
+}
+@keyframes ak-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ak-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ak-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Entrada escalonada (hero) */
+.ak-anim .ak-rise{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+.ak-anim .ak-rise-1{animation-delay:calc(var(--stagger)*1)}
+.ak-anim .ak-rise-2{animation-delay:calc(var(--stagger)*2)}
+.ak-anim .ak-rise-3{animation-delay:calc(var(--stagger)*3)}
+.ak-anim .ak-rise-4{animation-delay:calc(var(--stagger)*4)}
+
+/* Revelação ao rolar */
+.ak-anim .ak-reveal{opacity:0}
+.ak-anim .ak-reveal.is-visible{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+
+/* Gradiente da marca fluindo (logo, destaques) */
+.ak-anim .grad{background-size:200% 200%;animation:ak-gradient-flow 7s ease-in-out infinite}
+
+/* Foto flutuando de leve */
+.ak-anim .ak-float{animation:ak-float 6s ease-in-out infinite}
+
+/* Micro-interações */
+.ak-card{transition:transform var(--duration-normal) var(--ease-fluid),box-shadow var(--duration-normal) var(--ease-fluid),border-color var(--duration-normal)}
+.ak-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--aqua-300)}
+.ak-btn{transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast),transform var(--duration-fast) var(--ease-fluid),box-shadow var(--duration-fast)}
+.ak-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ak-btn:active{transform:translateY(0);box-shadow:none}
+.ak-badge{transition:transform var(--duration-fast) var(--ease-fluid)}
+.ak-badge:hover{transform:translateY(-2px)}
+.ak-nav ul a{position:relative}
+.ak-nav ul a::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-4px;height:2px;width:0;
+  background:var(--gradient-brand);border-radius:var(--radius-pill);transition:width var(--duration-normal) var(--ease-fluid)}
+.ak-nav ul a:hover::after,.ak-nav ul a:focus-visible::after{width:100%}
+
+@media (prefers-reduced-motion: reduce){
+  .ak-anim .ak-rise,.ak-anim .ak-reveal,.ak-anim .grad,.ak-anim .ak-float{animation:none!important;opacity:1!important;transform:none!important}
+  .ak-card:hover,.ak-btn:hover,.ak-badge:hover{transform:none}
+}
+
+/* ---------- Hero: céu e água (Cloud Dancer + Aqua Splash) ---------- */
+.ak-hero{position:relative;overflow:hidden;isolation:isolate}
+.ak-hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--sky-200) 0%,var(--sky-100) 34%,var(--aqua-100) 68%,var(--aqua-200) 100%)}
+[data-theme="dark"] .ak-hero-bg{
+  background:linear-gradient(180deg,var(--ink-950) 0%,var(--teal-900) 58%,var(--teal-800) 100%)}
+/* Nuvens: manchas suaves à deriva */
+.ak-cloud{position:absolute;border-radius:50%;filter:blur(26px);opacity:.95;
+  background:radial-gradient(closest-side,#ffffff 55%,rgba(255,255,255,.55) 78%,transparent);
+  box-shadow:0 18px 34px rgba(74,147,220,.20)}
+[data-theme="dark"] .ak-cloud{opacity:.16}
+.ak-cloud--1{width:46vw;height:22vw;inset-block-start:-6vw;inset-inline-start:-8vw;animation:ak-dance 9s ease-in-out infinite}
+.ak-cloud--2{width:38vw;height:18vw;inset-block-start:2vw;inset-inline-end:-10vw;animation:ak-dance 12s ease-in-out -4s infinite reverse}
+.ak-cloud--3{width:30vw;height:14vw;inset-block-start:12vw;inset-inline-start:34vw;opacity:.6;animation:ak-dance 15s ease-in-out -8s infinite}
+@keyframes ak-dance{
+  0%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+  25%{transform:translate(3.5vw,-1.4vw) rotate(1.4deg) scale(1.05)}
+  50%{transform:translate(6vw,.6vw) rotate(-1deg) scale(.97)}
+  75%{transform:translate(3vw,1.6vw) rotate(1.2deg) scale(1.04)}
+  100%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+}
+/* Água: ondas em camadas deslizando na base do hero */
+.ak-waves{position:absolute;inset-inline:0;inset-block-end:-2px;height:110px;overflow:hidden}
+.ak-wave{position:absolute;inset-block-end:0;inset-inline-start:0;width:200%;height:100%;
+  background-repeat:repeat-x;background-size:50% 100%}
+.ak-wave--back{opacity:.45;animation:ak-wave-slide 16s linear infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C100,20 200,100 300,60 C400,20 500,100 600,60 L600,110 L0,110 Z' fill='%2385CFD2'/%3E%3C/svg%3E")}
+.ak-wave--front{opacity:.75;animation:ak-wave-slide 9s linear infinite reverse;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,75 C120,40 220,105 320,75 C420,45 520,105 600,75 L600,110 L0,110 Z' fill='%2335969E'/%3E%3C/svg%3E")}
+@keyframes ak-wave-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .ak-cloud,.ak-wave{animation:none!important}
+}

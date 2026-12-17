@@ -1,0 +1,25 @@
+/* YuKAS DS — responsivo
+   Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
+   Tipografia e espaçamento fluidos com clamp(); grades que se
+   adaptam sem media query via auto-fit; container queries para
+   componentes que vivem em larguras diferentes (cards, hero). */
+:root{
+  --bp-sm:640px; --bp-md:900px; --bp-lg:1200px;
+  --gutter:clamp(1rem,4vw,1.5rem);
+  --section-space:clamp(2.5rem,8vw,4.5rem);
+}
+.ak-container{padding-inline:var(--gutter)}
+.ak-section{padding-block:var(--section-space)}
+.ak-hero{padding-block:clamp(3rem,10vw,5.5rem)}
+.ak-hero h1{font-size:clamp(2rem,1.4rem + 4.5vw,3.4rem)}
+.ak-lead{font-size:clamp(1rem,.95rem + .6vw,1.13rem)}
+.ak-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-split{display:grid;gap:var(--space-6);grid-template-columns:1fr}
+@media(min-width:900px){.ak-split{grid-template-columns:1.5fr 1fr;align-items:center}}
+.ak-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.ak-actions .ak-btn{flex:1 1 auto}
+@media(min-width:640px){.ak-actions .ak-btn{flex:0 0 auto}}
+img,video{max-width:100%;height:auto}
+/* Componente responde ao contêiner, não só à janela */
+.ak-card-region{container-type:inline-size}
+@container (max-width:360px){.ak-card{padding:var(--space-4)}}

@@ -1,0 +1,96 @@
+/* YuKAS DS — componentes básicos e primitivos (classes CSS, HTML semântico)
+   Regras: conteúdo sempre em HTML real (crawler-friendly), ARIA só onde
+   o HTML nativo não basta, textos via i18n (nada hardcoded no componente). */
+
+/* ---------- Botões ---------- */
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  min-height:var(--touch-target);padding:var(--space-3) var(--space-5);
+  border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;
+  font:inherit;font-weight:var(--weight-bold);font-size:.97rem;text-decoration:none;
+  transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast)}
+.ak-btn--primary{background:var(--primary);color:var(--on-primary)}
+.ak-btn--primary:hover{background:var(--primary-hover)}
+.ak-btn--ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.ak-btn--ghost:hover{border-color:var(--primary);color:var(--primary)}
+.ak-btn--accent{background:var(--accent);color:var(--ink-950)}
+.ak-btn--accent:hover{background:var(--aqua-200)}
+.ak-btn[disabled],.ak-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+
+/* ---------- Formulários ---------- */
+.ak-field{display:grid;gap:var(--space-2);margin-block-end:var(--space-4)}
+.ak-label{font-weight:var(--weight-medium);font-size:var(--text-sm)}
+.ak-hint{color:var(--text-muted);font-size:var(--text-sm)}
+.ak-error-text{color:var(--error);font-size:var(--text-sm);font-weight:var(--weight-medium)}
+.ak-input,.ak-select,.ak-textarea{width:100%;min-height:var(--touch-target);
+  padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);color:var(--text);font:inherit}
+.ak-input:hover,.ak-select:hover,.ak-textarea:hover{border-color:var(--cloud-400)}
+.ak-input[aria-invalid="true"],.ak-select[aria-invalid="true"]{border-color:var(--error)}
+.ak-check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--touch-target);cursor:pointer}
+.ak-check input{width:1.25rem;height:1.25rem;accent-color:var(--primary);flex:none}
+
+/* ---------- Superfícies ---------- */
+.ak-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:var(--space-5);box-shadow:var(--shadow-sm)}
+.ak-card h3{font-size:var(--text-lg);margin-block-end:var(--space-2)}
+.ak-card p{color:var(--text-muted)}
+.ak-eyebrow{color:var(--primary);font-weight:var(--weight-bold);letter-spacing:.14em;
+  text-transform:uppercase;font-size:var(--text-xs)}
+.ak-badge{display:inline-flex;align-items:center;gap:var(--space-1);border-radius:var(--radius-pill);
+  padding:var(--space-1) var(--space-3);font-size:var(--text-sm);font-weight:var(--weight-medium);
+  background:var(--accent-soft);color:var(--primary)}
+.ak-badge--neutral{background:var(--surface-2);color:var(--text-muted)}
+.ak-alert{border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);font-size:.97rem}
+.ak-alert--success{background:var(--success-bg);color:var(--success)}
+.ak-alert--warning{background:var(--warning-bg);color:var(--warning)}
+.ak-alert--error{background:var(--error-bg);color:var(--error)}
+.ak-alert--info{background:var(--info-bg);color:var(--info)}
+
+/* ---------- Estrutura ---------- */
+.ak-header{position:sticky;inset-block-start:0;z-index:10;border-block-end:1px solid var(--border);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.ak-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding-block:var(--space-3)}
+.ak-logo{white-space:nowrap;font-weight:var(--weight-black);font-size:var(--text-lg);color:var(--text);text-decoration:none}
+.ak-logo .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
+.ak-nav ul a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
+.ak-nav ul a:hover{color:var(--text)}
+@media(max-width:900px){.ak-nav ul{display:none}}
+.ak-hero{padding-block:var(--space-8)}
+.ak-hero h1{font-size:clamp(var(--text-3xl),6vw,var(--text-4xl))}
+.ak-hero .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-lead{color:var(--text-muted);font-size:var(--text-lg);max-width:38em;margin-block:var(--space-5)}
+.ak-section{padding-block:var(--space-7)}
+.ak-section--alt{background:var(--surface-2);border-block:1px solid var(--border)}
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4)}
+.ak-footer{border-block-start:1px solid var(--border);padding-block:var(--space-5);
+  color:var(--text-muted);font-size:var(--text-sm)}
+
+/* YuKAS DS — layout: espaçamento, flex e grid
+   Regra: flex = uma dimensão (linha OU coluna); grid = duas dimensões (linhas E colunas). */
+.ak-stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.ak-stack--sm{gap:var(--space-2)} .ak-stack--lg{gap:var(--space-6)}
+.ak-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.ak-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.ak-grid-2{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.ak-grid-3{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-pad{padding:var(--space-5)} .ak-pad-sm{padding:var(--space-3)} .ak-pad-lg{padding:var(--space-7)}
+.ak-mt{margin-block-start:var(--space-5)} .ak-mb{margin-block-end:var(--space-5)}
+
+/* YuKAS DS — estilo Ryukyu/Bingata orgânico
+   Tecido tingido de Okinawa: papel washi, formas orgânicas, onda e espiral,
+   sombra quente, costura tracejada. Diferente do Material: textura e alma. */
+body{background-image:radial-gradient(rgba(20,101,110,.045) 1px,transparent 1.4px);background-size:22px 22px}
+[data-theme="dark"] body{background-image:radial-gradient(rgba(133,207,210,.06) 1px,transparent 1.4px)}
+.ak-card{border-radius:1.4rem 2rem 1.4rem 2.2rem/2rem 1.4rem 2.2rem 1.4rem;
+  box-shadow:0 6px 0 -2px rgba(214,69,36,.14),0 18px 34px rgba(10,26,33,.10);
+  border:1.5px solid color-mix(in srgb,var(--border) 70%,var(--bengara-300))}
+.ak-btn{border-radius:999px 999px 999px 14px}
+.ak-btn--primary{box-shadow:0 4px 0 var(--teal-700)}
+.ak-btn--primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-700)}
+.ak-badge{border-radius:999px 999px 999px 6px}
+.ak-eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--bengara-600)}
+[data-theme="dark"] .ak-eyebrow{color:var(--bengara-300)}
+.ak-section--alt{background-image:radial-gradient(rgba(214,69,36,.05) 1.2px,transparent 1.6px);background-size:26px 26px}
+input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
+.ak-header{border-block-end:2px dashed color-mix(in srgb,var(--bengara-400) 45%,transparent)}

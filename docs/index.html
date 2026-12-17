@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YuKAS DS — Design System v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="description" content="Design system do Akira Uehara: tokens, componentes acessíveis, internacionalizados e responsivos. Cloud Dancer + Aqua Splash.">
+<style>/* ============================================================
+   YuKAS DS — Design Tokens v0.1
+   Paleta inspirada nas cores Pantone:
+   - 2026 Cloud Dancer  #F0EEE9  (base / calma)
+   - 2027 Aqua Splash   #85CFD2  (acento / fluidez)
+   Primária: teal profundo derivado do Aqua Splash (contraste AA)
+   ============================================================ */
+
+:root {
+  /* --- Escala Cloud (neutros quentes, base Cloud Dancer) --- */
+  --cloud-50:  #FAF9F6;
+  --cloud-100: #F0EEE9; /* Cloud Dancer */
+  --cloud-200: #E4E1D8;
+  --cloud-300: #D2CEC1;
+  --cloud-400: #B3AE9D;
+  --cloud-500: #8F8A78;
+
+  /* --- Escala Aqua (Aqua Splash e vizinhos) --- */
+  --aqua-50:  #EFFAFA;
+  --aqua-100: #D9F2F3;
+  --aqua-200: #BCE7E9;
+  --aqua-300: #85CFD2; /* Aqua Splash */
+  --aqua-400: #57B4BA;
+  --aqua-500: #35969E;
+
+  /* --- Escala Teal (primária) --- */
+  --teal-100: #D3ECEC;
+  --teal-200: #A7D8D9;
+  --teal-300: #6FBCC0;
+  --teal-400: #3E9AA1;
+  --teal-500: #1F7E87;
+  --teal-600: #14656E; /* primária (fundo claro) */
+  --teal-700: #0E4F57; /* primária hover */
+  --teal-800: #0A3B42;
+  --teal-900: #062A30;
+
+  /* --- Escala Ink (texto / fundos escuros) --- */
+  --ink-500: #5A6B73;
+  --ink-700: #33454D;
+  --ink-800: #1E3038;
+  --ink-900: #12242C;
+  --ink-950: #0A1A21;
+
+  /* --- Semânticas --- */
+  --success: #1E7F5C;
+  --success-bg: #E2F3EC;
+  --warning: #9A6B12;
+  --warning-bg: #FBF0D9;
+  --error:   #B3372F;
+  --error-bg: #FBE7E5;
+  --info:    #1F6F9F;
+  --info-bg: #E3F0F8;
+
+  /* --- Papéis (tema claro) --- */
+  --bg:            var(--cloud-50);
+  --surface:       #FFFFFF;
+  --surface-2:     var(--cloud-100);
+  --border:        var(--cloud-200);
+  --text:          var(--ink-900);
+  --text-muted:    var(--ink-500);
+  --primary:       var(--teal-600);
+  --primary-hover: var(--teal-700);
+  --on-primary:    #FFFFFF;
+  --accent:        var(--aqua-300);
+  --accent-soft:   var(--aqua-100);
+  --link:          var(--teal-600);
+  --focus-ring:    var(--aqua-400);
+  --gradient-brand: linear-gradient(90deg, var(--teal-500), var(--aqua-300));
+}
+
+[data-theme="dark"] {
+  --bg:            var(--ink-950);
+  --surface:       var(--ink-900);
+  --surface-2:     var(--ink-800);
+  --border:        #24404A;
+  --text:          var(--cloud-100);
+  --text-muted:    #9DB4BA;
+  --primary:       var(--aqua-300);   /* Aqua Splash vira a estrela */
+  --primary-hover: var(--aqua-200);
+  --on-primary:    var(--ink-950);
+  --accent:        var(--aqua-300);
+  --accent-soft:   #12333B;
+  --link:          var(--aqua-300);
+  --focus-ring:    var(--aqua-300);
+  --success-bg: #10352A;
+  --warning-bg: #3A2E10;
+  --error-bg:   #3D1B18;
+  --info-bg:    #122F42;
+}
+
+/* --- Céu (terceira cor de apoio: azul do céu) --- */
+:root{
+  --sky-100:#E8EFF7; --sky-200:#CBDCEC; --sky-300:#98B4D4; /* Cerulean, Pantone 2000 */
+  --sky-400:#7298C2; --sky-500:#4F78A8;
+}
+
+/* --- Bengara (vermelho de Okinawa / Castelo de Shuri, Naha) ---
+   Pigmento tradicional de óxido de ferro (bengala) com óleo de tungue,
+   o vermelho profundo do Seiden de Shuri. */
+:root{
+  --bengara-100:#FBE9E2; --bengara-200:#F6C9B8; --bengara-300:#EE9A7E;
+  --bengara-400:#E2663F; --bengara-500:#D64524; /* vermelho Shuri */
+  --bengara-600:#B7371B; --bengara-700:#932B15;
+  --error:var(--bengara-700);
+  --error-bg:var(--bengara-100);
+}
+[data-theme="dark"]{ --error:#F0A58C; --error-bg:#3D1E14; }
+/* YuKAS DS — tokens de fundação (tipografia, espaço, forma, movimento) */
+:root {
+  /* Tipografia YuKAS DS: Sora (títulos) + Inter (texto) + JetBrains Mono (código),
+     com Noto Sans JP para japonês e fontes do sistema como reserva. */
+  --font-display: "Sora", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --text-xs: .78rem; --text-sm: .88rem; --text-base: 1rem; --text-lg: 1.13rem;
+  --text-xl: 1.35rem; --text-2xl: 1.8rem; --text-3xl: 2.4rem; --text-4xl: 3.4rem;
+  --leading-tight: 1.12; --leading-normal: 1.6;
+  --weight-normal: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-black: 800;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+
+  --radius-sm: .5rem; --radius-md: .9rem; --radius-lg: 1.25rem; --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(10,26,33,.08);
+  --shadow-md: 0 10px 30px rgba(10,26,33,.12);
+  --shadow-lg: 0 24px 60px rgba(10,26,33,.18);
+
+  --duration-fast: 120ms; --duration-normal: 220ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+  --container: 1040px;
+  --touch-target: 44px; /* mínimo acessível */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}
+/* YuKAS DS — base acessível e internacionalizada
+   - Propriedades lógicas (margin-inline etc.) para RTL funcionar
+   - Foco visível sempre, alvo de toque >= 44px, movimento reduzido respeitado */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);
+  font-size:var(--text-base);line-height:var(--leading-normal);
+  -webkit-font-smoothing:antialiased;transition:background var(--duration-normal),color var(--duration-normal)}
+h1,h2,h3{line-height:var(--leading-tight);letter-spacing:-.015em;margin:0}
+p{margin:0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-sm)}
+::selection{background:var(--accent);color:var(--ink-950)}
+.ak-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--space-5)}
+.ak-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ak-skip-link{position:absolute;inset-block-start:-100px;inset-inline-start:var(--space-4);z-index:100;
+  background:var(--primary);color:var(--on-primary);padding:var(--space-3) var(--space-5);
+  border-radius:var(--radius-pill);font-weight:var(--weight-bold)}
+.ak-skip-link:focus{inset-block-start:var(--space-4)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+h1,h2,h3,.ak-logo{font-family:var(--font-display);letter-spacing:-.02em}
+code,pre,kbd{font-family:var(--font-mono)}
+
+/* YuKAS DS — ritmo vertical e gutter
+   Gutter: respiro lateral do container. Ritmo: título cola no que apresenta,
+   texto respira, seção separa. Margens só para baixo (margin-block-end). */
+:root{--gutter:clamp(1rem,4vw,1.5rem)}
+.ak-container{padding-inline:var(--gutter)}
+h1,h2,h3{margin-block:0 var(--space-3)}
+.ak-eyebrow{margin-block:0 var(--space-2)}
+.ak-lead{margin-block:0 var(--space-5)}
+p{margin-block:0 var(--space-4)}
+ul,ol{margin-block:0 var(--space-4);padding-inline-start:var(--space-5)}
+li+li{margin-block-start:var(--space-1)}
+.ak-section h3{margin-block-start:var(--space-6)}
+.ak-section h3:first-of-type{margin-block-start:var(--space-5)}
+.ak-card h3{margin-block-start:0}
+.ak-card p:last-child,.ak-section p:last-child{margin-block-end:0}
+/* YuKAS DS — componentes básicos e primitivos (classes CSS, HTML semântico)
+   Regras: conteúdo sempre em HTML real (crawler-friendly), ARIA só onde
+   o HTML nativo não basta, textos via i18n (nada hardcoded no componente). */
+
+/* ---------- Botões ---------- */
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  min-height:var(--touch-target);padding:var(--space-3) var(--space-5);
+  border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;
+  font:inherit;font-weight:var(--weight-bold);font-size:.97rem;text-decoration:none;
+  transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast)}
+.ak-btn--primary{background:var(--primary);color:var(--on-primary)}
+.ak-btn--primary:hover{background:var(--primary-hover)}
+.ak-btn--ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.ak-btn--ghost:hover{border-color:var(--primary);color:var(--primary)}
+.ak-btn--accent{background:var(--accent);color:var(--ink-950)}
+.ak-btn--accent:hover{background:var(--aqua-200)}
+.ak-btn[disabled],.ak-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+
+/* ---------- Formulários ---------- */
+.ak-field{display:grid;gap:var(--space-2);margin-block-end:var(--space-4)}
+.ak-label{font-weight:var(--weight-medium);font-size:var(--text-sm)}
+.ak-hint{color:var(--text-muted);font-size:var(--text-sm)}
+.ak-error-text{color:var(--error);font-size:var(--text-sm);font-weight:var(--weight-medium)}
+.ak-input,.ak-select,.ak-textarea{width:100%;min-height:var(--touch-target);
+  padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);color:var(--text);font:inherit}
+.ak-input:hover,.ak-select:hover,.ak-textarea:hover{border-color:var(--cloud-400)}
+.ak-input[aria-invalid="true"],.ak-select[aria-invalid="true"]{border-color:var(--error)}
+.ak-check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--touch-target);cursor:pointer}
+.ak-check input{width:1.25rem;height:1.25rem;accent-color:var(--primary);flex:none}
+
+/* ---------- Superfícies ---------- */
+.ak-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:var(--space-5);box-shadow:var(--shadow-sm)}
+.ak-card h3{font-size:var(--text-lg);margin-block-end:var(--space-2)}
+.ak-card p{color:var(--text-muted)}
+.ak-eyebrow{color:var(--primary);font-weight:var(--weight-bold);letter-spacing:.14em;
+  text-transform:uppercase;font-size:var(--text-xs)}
+.ak-badge{display:inline-flex;align-items:center;gap:var(--space-1);border-radius:var(--radius-pill);
+  padding:var(--space-1) var(--space-3);font-size:var(--text-sm);font-weight:var(--weight-medium);
+  background:var(--accent-soft);color:var(--primary)}
+.ak-badge--neutral{background:var(--surface-2);color:var(--text-muted)}
+.ak-alert{border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);font-size:.97rem}
+.ak-alert--success{background:var(--success-bg);color:var(--success)}
+.ak-alert--warning{background:var(--warning-bg);color:var(--warning)}
+.ak-alert--error{background:var(--error-bg);color:var(--error)}
+.ak-alert--info{background:var(--info-bg);color:var(--info)}
+
+/* ---------- Estrutura ---------- */
+.ak-header{position:sticky;inset-block-start:0;z-index:10;border-block-end:1px solid var(--border);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.ak-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding-block:var(--space-3)}
+.ak-logo{white-space:nowrap;font-weight:var(--weight-black);font-size:var(--text-lg);color:var(--text);text-decoration:none}
+.ak-logo .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
+.ak-nav ul a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
+.ak-nav ul a:hover{color:var(--text)}
+@media(max-width:900px){.ak-nav ul{display:none}}
+.ak-hero{padding-block:var(--space-8)}
+.ak-hero h1{font-size:clamp(var(--text-3xl),6vw,var(--text-4xl))}
+.ak-hero .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-lead{color:var(--text-muted);font-size:var(--text-lg);max-width:38em;margin-block:var(--space-5)}
+.ak-section{padding-block:var(--space-7)}
+.ak-section--alt{background:var(--surface-2);border-block:1px solid var(--border)}
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4)}
+.ak-footer{border-block-start:1px solid var(--border);padding-block:var(--space-5);
+  color:var(--text-muted);font-size:var(--text-sm)}
+
+/* YuKAS DS — layout: espaçamento, flex e grid
+   Regra: flex = uma dimensão (linha OU coluna); grid = duas dimensões (linhas E colunas). */
+.ak-stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.ak-stack--sm{gap:var(--space-2)} .ak-stack--lg{gap:var(--space-6)}
+.ak-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.ak-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.ak-grid-2{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.ak-grid-3{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-pad{padding:var(--space-5)} .ak-pad-sm{padding:var(--space-3)} .ak-pad-lg{padding:var(--space-7)}
+.ak-mt{margin-block-start:var(--space-5)} .ak-mb{margin-block-end:var(--space-5)}
+
+/* YuKAS DS — estilo Ryukyu/Bingata orgânico
+   Tecido tingido de Okinawa: papel washi, formas orgânicas, onda e espiral,
+   sombra quente, costura tracejada. Diferente do Material: textura e alma. */
+body{background-image:radial-gradient(rgba(20,101,110,.045) 1px,transparent 1.4px);background-size:22px 22px}
+[data-theme="dark"] body{background-image:radial-gradient(rgba(133,207,210,.06) 1px,transparent 1.4px)}
+.ak-card{border-radius:1.4rem 2rem 1.4rem 2.2rem/2rem 1.4rem 2.2rem 1.4rem;
+  box-shadow:0 6px 0 -2px rgba(214,69,36,.14),0 18px 34px rgba(10,26,33,.10);
+  border:1.5px solid color-mix(in srgb,var(--border) 70%,var(--bengara-300))}
+.ak-btn{border-radius:999px 999px 999px 14px}
+.ak-btn--primary{box-shadow:0 4px 0 var(--teal-700)}
+.ak-btn--primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-700)}
+.ak-badge{border-radius:999px 999px 999px 6px}
+.ak-eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--bengara-600)}
+[data-theme="dark"] .ak-eyebrow{color:var(--bengara-300)}
+.ak-section--alt{background-image:radial-gradient(rgba(214,69,36,.05) 1.2px,transparent 1.6px);background-size:26px 26px}
+input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
+.ak-header{border-block-end:2px dashed color-mix(in srgb,var(--bengara-400) 45%,transparent)}
+/* YuKAS DS — responsivo
+   Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
+   Tipografia e espaçamento fluidos com clamp(); grades que se
+   adaptam sem media query via auto-fit; container queries para
+   componentes que vivem em larguras diferentes (cards, hero). */
+:root{
+  --bp-sm:640px; --bp-md:900px; --bp-lg:1200px;
+  --gutter:clamp(1rem,4vw,1.5rem);
+  --section-space:clamp(2.5rem,8vw,4.5rem);
+}
+.ak-container{padding-inline:var(--gutter)}
+.ak-section{padding-block:var(--section-space)}
+.ak-hero{padding-block:clamp(3rem,10vw,5.5rem)}
+.ak-hero h1{font-size:clamp(2rem,1.4rem + 4.5vw,3.4rem)}
+.ak-lead{font-size:clamp(1rem,.95rem + .6vw,1.13rem)}
+.ak-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-split{display:grid;gap:var(--space-6);grid-template-columns:1fr}
+@media(min-width:900px){.ak-split{grid-template-columns:1.5fr 1fr;align-items:center}}
+.ak-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.ak-actions .ak-btn{flex:1 1 auto}
+@media(min-width:640px){.ak-actions .ak-btn{flex:0 0 auto}}
+img,video{max-width:100%;height:auto}
+/* Componente responde ao contêiner, não só à janela */
+.ak-card-region{container-type:inline-size}
+@container (max-width:360px){.ak-card{padding:var(--space-4)}}
+/* YuKAS DS — animações
+   Linguagem de movimento: fluida como água (Aqua Splash) — sobe suave,
+   sem bounce exagerado. Progressive enhancement: o conteúdo nasce visível
+   no HTML (crawler/leitor de tela); a animação só entra via JS (.ak-anim)
+   e some por completo com prefers-reduced-motion. */
+:root{
+  --ease-fluid:cubic-bezier(.22,.9,.28,1);
+  --duration-reveal:640ms;
+  --stagger:90ms;
+}
+@keyframes ak-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ak-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ak-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Entrada escalonada (hero) */
+.ak-anim .ak-rise{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+.ak-anim .ak-rise-1{animation-delay:calc(var(--stagger)*1)}
+.ak-anim .ak-rise-2{animation-delay:calc(var(--stagger)*2)}
+.ak-anim .ak-rise-3{animation-delay:calc(var(--stagger)*3)}
+.ak-anim .ak-rise-4{animation-delay:calc(var(--stagger)*4)}
+
+/* Revelação ao rolar */
+.ak-anim .ak-reveal{opacity:0}
+.ak-anim .ak-reveal.is-visible{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+
+/* Gradiente da marca fluindo (logo, destaques) */
+.ak-anim .grad{background-size:200% 200%;animation:ak-gradient-flow 7s ease-in-out infinite}
+
+/* Foto flutuando de leve */
+.ak-anim .ak-float{animation:ak-float 6s ease-in-out infinite}
+
+/* Micro-interações */
+.ak-card{transition:transform var(--duration-normal) var(--ease-fluid),box-shadow var(--duration-normal) var(--ease-fluid),border-color var(--duration-normal)}
+.ak-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--aqua-300)}
+.ak-btn{transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast),transform var(--duration-fast) var(--ease-fluid),box-shadow var(--duration-fast)}
+.ak-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ak-btn:active{transform:translateY(0);box-shadow:none}
+.ak-badge{transition:transform var(--duration-fast) var(--ease-fluid)}
+.ak-badge:hover{transform:translateY(-2px)}
+.ak-nav ul a{position:relative}
+.ak-nav ul a::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-4px;height:2px;width:0;
+  background:var(--gradient-brand);border-radius:var(--radius-pill);transition:width var(--duration-normal) var(--ease-fluid)}
+.ak-nav ul a:hover::after,.ak-nav ul a:focus-visible::after{width:100%}
+
+@media (prefers-reduced-motion: reduce){
+  .ak-anim .ak-rise,.ak-anim .ak-reveal,.ak-anim .grad,.ak-anim .ak-float{animation:none!important;opacity:1!important;transform:none!important}
+  .ak-card:hover,.ak-btn:hover,.ak-badge:hover{transform:none}
+}
+
+/* ---------- Hero: céu e água (Cloud Dancer + Aqua Splash) ---------- */
+.ak-hero{position:relative;overflow:hidden;isolation:isolate}
+.ak-hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--sky-200) 0%,var(--sky-100) 34%,var(--aqua-100) 68%,var(--aqua-200) 100%)}
+[data-theme="dark"] .ak-hero-bg{
+  background:linear-gradient(180deg,var(--ink-950) 0%,var(--teal-900) 58%,var(--teal-800) 100%)}
+/* Nuvens: manchas suaves à deriva */
+.ak-cloud{position:absolute;border-radius:50%;filter:blur(26px);opacity:.95;
+  background:radial-gradient(closest-side,#ffffff 55%,rgba(255,255,255,.55) 78%,transparent);
+  box-shadow:0 18px 34px rgba(74,147,220,.20)}
+[data-theme="dark"] .ak-cloud{opacity:.16}
+.ak-cloud--1{width:46vw;height:22vw;inset-block-start:-6vw;inset-inline-start:-8vw;animation:ak-dance 9s ease-in-out infinite}
+.ak-cloud--2{width:38vw;height:18vw;inset-block-start:2vw;inset-inline-end:-10vw;animation:ak-dance 12s ease-in-out -4s infinite reverse}
+.ak-cloud--3{width:30vw;height:14vw;inset-block-start:12vw;inset-inline-start:34vw;opacity:.6;animation:ak-dance 15s ease-in-out -8s infinite}
+@keyframes ak-dance{
+  0%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+  25%{transform:translate(3.5vw,-1.4vw) rotate(1.4deg) scale(1.05)}
+  50%{transform:translate(6vw,.6vw) rotate(-1deg) scale(.97)}
+  75%{transform:translate(3vw,1.6vw) rotate(1.2deg) scale(1.04)}
+  100%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+}
+/* Água: ondas em camadas deslizando na base do hero */
+.ak-waves{position:absolute;inset-inline:0;inset-block-end:-2px;height:110px;overflow:hidden}
+.ak-wave{position:absolute;inset-block-end:0;inset-inline-start:0;width:200%;height:100%;
+  background-repeat:repeat-x;background-size:50% 100%}
+.ak-wave--back{opacity:.45;animation:ak-wave-slide 16s linear infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C100,20 200,100 300,60 C400,20 500,100 600,60 L600,110 L0,110 Z' fill='%2385CFD2'/%3E%3C/svg%3E")}
+.ak-wave--front{opacity:.75;animation:ak-wave-slide 9s linear infinite reverse;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,75 C120,40 220,105 320,75 C420,45 520,105 600,75 L600,110 L0,110 Z' fill='%2335969E'/%3E%3C/svg%3E")}
+@keyframes ak-wave-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .ak-cloud,.ak-wave{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="ak-skip-link" href="#conteudo" data-i18n="a11y.skipToContent">Pular para o conteúdo</a>
+<header class="ak-header">
+  <div class="ak-container ak-nav">
+    <a class="ak-logo" href="#"><img src="/favicon.png" alt="" width="32" height="32" style="border-radius:50%;vertical-align:-9px;margin-inline-end:var(--space-2)">YuKAS <span class="grad">DS</span></a>
+    <nav data-i18n-aria-label="a11y.mainNav" aria-label="Principal">
+      <ul>
+        <li><a href="#origem-nome">O nome</a></li>
+        <li><a href="#cores" data-i18n="nav.colors">Cores</a></li>
+        <li><a href="#componentes" data-i18n="nav.components">Componentes</a></li>
+        <li><a href="#formulario" data-i18n="nav.form">Formulário</a></li>
+      </ul>
+    </nav>
+      <div class="ak-actions">
+      <button class="ak-btn ak-btn--ghost" id="langBtn" aria-label="Switch to English">EN</button>
+      <button class="ak-btn ak-btn--ghost" id="themeBtn" data-i18n-aria-label="a11y.toggleTheme" aria-label="Alternar tema claro/escuro" data-i18n="actions.theme">Tema</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="ak-hero">
+    <div class="ak-hero-bg" aria-hidden="true">
+      <div class="ak-cloud ak-cloud--1"></div>
+      <div class="ak-cloud ak-cloud--2"></div>
+      <div class="ak-cloud ak-cloud--3"></div>
+      <div class="ak-waves"><div class="ak-wave ak-wave--back"></div><div class="ak-wave ak-wave--front"></div></div>
+    </div>
+    
+    <div class="ak-container">
+      <p class="ak-eyebrow" data-i18n="hero.eyebrow">Design System · v0.1</p>
+      <h1 data-i18n="hero.title">Uma identidade para tudo que a gente criar.</h1>
+      <p class="ak-lead" data-i18n="hero.lead">Tokens</p>
+      <figure class="ak-mb"><img id="shisaImg" src="shisa.webp" alt="Shisa, mascote do YuKAS DS, guardião de Okinawa sobre telhas vermelhas" width="360" height="450" style="max-width:min(360px,100%);height:auto;border-radius:var(--radius-lg)"></figure>
+      <div class="ak-actions">
+        <a class="ak-btn ak-btn--primary" href="#componentes" data-i18n="hero.ctaComponents">Ver componentes</a>
+        <a class="ak-btn ak-btn--ghost" href="#cores" data-i18n="hero.ctaColors">Ver cores</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ak-section" id="origem-nome" aria-labelledby="origem-nome-titulo">
+    <div class="ak-container">
+      <p class="ak-eyebrow">O nome</p>
+      <h2 id="origem-nome-titulo">YuKAS DS — YuKAS Desu!</h2>
+      <p><strong>YuKAS</strong> é a empresa da família: <strong>Yu</strong>na, <strong>K</strong>aito, <strong>A</strong>kira e <strong>S</strong>ayaka — os nomes japoneses de cada integrante. O <strong>DS</strong> é o Design System, e o trocadilho é a pronúncia: em japonês, <em>desu</em> (です) é a forma educada de dizer “é / somos”. Então o sistema se apresenta sozinho: <strong>“YuKAS Desu!” — “É a YuKAS!”</strong></p>
+      <h3>Como pronunciar</h3>
+      <p>Em japonês não existe “s” mudo nem consoante final solta: toda sílaba termina em vogal. O <strong>S</strong> final de YuKAS é o “Sa” de <strong>Sa</strong>yaka: pronuncia-se com o “a” aberto, como sílaba completa. Já o fim de <em>desu</em> tem o “u” sussurrado, soando “dess”. A pronúncia fica assim:</p>
+      <p style="font-size:var(--text-xl)"><strong>YuKAS DS</strong> → <strong>“iu-KÁ-sa DÉ-ssu”</strong> <span lang="ja">(ユーカスです)</span></p>
+      <ul>
+        <li><strong>Yu</strong> — “iu”, como em Yuna</li>
+        <li><strong>KAS</strong> — “ká-sa”, o “Sa” de Sayaka com o “a” aberto</li>
+        <li><strong>DS / Desu</strong> — “dé-ssu”, também com o “u” final sussurrado</li>
+      </ul>
+      <p>O guardião do sistema é o <strong>Shisa</strong> de Okinawa, terra dos avós de Akira, que vieram de Naha: de boca aberta, recebe a sorte e quem chega; de boca fechada, guarda o que a família conquistou. As cores contam a paisagem da ilha — céu Cerulean, nuvem Cloud Dancer, água Aqua Splash e o vermelho Bengara do Castelo de Shuri.</p>
+    </div>
+    </section>
+    <section class="ak-section ak-section--alt" id="cores" aria-labelledby="cores-titulo">
+    <div class="ak-container">
+      <h2 id="cores-titulo" data-i18n="colors.title">Cores</h2>
+      <p class="ak-lead" data-i18n="colors.lead">Cores</p>
+      <div class="ak-grid" id="swatches"></div>
+    </div>
+  </section>
+    <section class="ak-section" id="componentes" aria-labelledby="comp-titulo">
+    <div class="ak-container">
+      <h2 id="comp-titulo" data-i18n="components.title">Componentes</h2>
+      <p class="ak-lead" data-i18n="components.lead">Componentes</p>
+      <div class="ak-actions ak-mb">
+        <button class="ak-btn ak-btn--primary" data-i18n="actions.save">Salvar</button>
+        <button class="ak-btn ak-btn--accent" data-i18n="actions.continue">Continuar</button>
+        <button class="ak-btn ak-btn--ghost" data-i18n="actions.cancel">Cancelar</button>
+        <button class="ak-btn ak-btn--primary" disabled aria-disabled="true" data-i18n="actions.disabled">Desabilitado</button>
+      </div>
+      <p class="ak-mb">
+        <span class="ak-badge">IDP</span> <span class="ak-badge">OAuth</span>
+        <span class="ak-badge ak-badge--neutral">TypeScript</span>
+      </p>
+      <div class="ak-grid ak-mb">
+        <article class="ak-card"><p class="ak-eyebrow" data-i18n="card.eyebrow">Capacidade global</p><h3>Web Push</h3><p data-i18n="card.push">Push</p></article>
+        <article class="ak-card"><p class="ak-eyebrow" data-i18n="card.eyebrow">Capacidade global</p><h3>Surveys</h3><p data-i18n="card.surveys">Surveys</p></article>
+        <article class="ak-card"><p class="ak-eyebrow" data-i18n="card.eyebrow">Capacidade global</p><h3>OAuth</h3><p data-i18n="card.oauth">OAuth</p></article>
+      </div>
+      <div style="display:grid;gap:var(--space-3)" role="group" data-i18n-aria-label="a11y.alertExamples" aria-label="Exemplos de alerta">
+        <p class="ak-alert ak-alert--success" data-i18n="alert.success">Alerta</p>
+        <p class="ak-alert ak-alert--warning" data-i18n="alert.warning">Alerta</p>
+        <p class="ak-alert ak-alert--error" data-i18n="alert.error">Alerta</p>
+        <p class="ak-alert ak-alert--info" data-i18n="alert.info">Alerta</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ak-section ak-section--alt" id="formulario" aria-labelledby="form-titulo">
+    <div class="ak-container">
+      <h2 id="form-titulo" data-i18n="form.title">Formulário acessível</h2>
+      <p class="ak-lead" data-i18n="form.lead">Form</p>
+      <form style="max-width:520px" novalidate>
+        <div class="ak-field">
+          <label class="ak-label" for="nome" data-i18n="form.name">Nome</label>
+          <input class="ak-input" id="nome" name="nome" autocomplete="name" aria-describedby="nome-dica">
+          <p class="ak-hint" id="nome-dica" data-i18n="form.nameHint">Dica</p>
+        </div>
+        <div class="ak-field">
+          <label class="ak-label" for="email" data-i18n="form.email">E-mail</label>
+          <input class="ak-input" id="email" name="email" type="email" autocomplete="email"
+                 aria-invalid="true" aria-describedby="email-erro" value="akira@">
+          <p class="ak-error-text" id="email-erro" data-i18n="form.emailError">Erro</p>
+        </div>
+        <div class="ak-field">
+          <label class="ak-label" for="assunto" data-i18n="form.subject">Assunto</label>
+          <select class="ak-select" id="assunto" name="assunto">
+            <option data-i18n="form.subjectPlatform">Plataforma</option><option data-i18n="form.subjectProject">Projeto</option><option data-i18n="form.subjectOther">Outro</option>
+          </select>
+        </div>
+        <label class="ak-check"><input type="checkbox" name="novidades"> <span data-i18n="form.newsletter">Quero receber novidades</span></label>
+        <div class="ak-actions ak-mt">
+          <button class="ak-btn ak-btn--primary" type="submit" data-i18n="actions.continue">Continuar</button>
+          <button class="ak-btn ak-btn--ghost" type="button" data-i18n="actions.back">Voltar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  
+    <section class="ak-section ak-section--alt" id="tipografia" aria-labelledby="tipografia-titulo">
+    <div class="ak-container">
+      <p class="ak-eyebrow">Fundação</p>
+      <h2 id="tipografia-titulo">Tipografia</h2>
+      <p>Três famílias, todas gratuitas e de código aberto: <strong>Sora</strong> para títulos (geométrica e confiante), <strong>Inter</strong> para texto (legibilidade máxima em telas) e <strong>JetBrains Mono</strong> para código. Japonês cai para <strong>Noto Sans JP</strong> automaticamente.</p>
+      <div class="ak-grid">
+        <article class="ak-card"><h3 style="font-size:var(--text-3xl)">Sora</h3><p>Títulos e logo · pesos 600, 700, 800<br><span lang="ja">ユーカスです</span> · YuKAS Desu!</p></article>
+        <article class="ak-card"><h3 style="font-family:var(--font-sans)">Inter</h3><p>Texto corrido e interface · pesos 400, 500, 600, 700. A nuvem dança sobre a água de Okinawa.</p></article>
+        <article class="ak-card"><h3 style="font-family:var(--font-mono)">JetBrains Mono</h3><p>Código e tokens · pesos 400, 600<br><code>--bengara-500: #D64524;</code></p></article>
+      </div>
+      <h3>Escala e pesos</h3>
+      <p style="font-size:var(--text-4xl);font-family:var(--font-display);font-weight:var(--weight-black);line-height:var(--leading-tight)">Display 3.4rem / 800</p>
+      <p style="font-size:var(--text-3xl);font-family:var(--font-display);font-weight:var(--weight-bold);line-height:var(--leading-tight)">Título 2.4rem / 700</p>
+      <p style="font-size:var(--text-2xl);font-family:var(--font-display);font-weight:var(--weight-semibold)">Subtítulo 1.8rem / 600</p>
+      <p style="font-size:var(--text-lg)">Destaque 1.13rem / 400 — Inter</p>
+      <p>Texto base 1rem / 400, altura de linha 1.6 — Inter. <strong>Negrito 700</strong> para ênfase.</p>
+      <p style="font-size:var(--text-sm);color:var(--text-muted)">Texto pequeno 0.88rem · Legenda 0.78rem</p>
+    </div>
+    </section>
+
+  
+    <section class="ak-section" id="layout" aria-labelledby="layout-titulo">
+    <div class="ak-container">
+      <p class="ak-eyebrow">Fundação</p>
+      <h2 id="layout-titulo">Espaçamento e layout</h2>
+      <h3>Escala de espaçamento</h3>
+      <p>Base de 4px, sempre múltiplos dela. Padding e margin só usam estes tokens — nada de valores soltos:</p>
+      <div class="ak-stack ak-stack--sm" role="list" aria-label="Escala de espaçamento">
+        <div role="listitem"><code>--space-1</code> 0.25rem · 4px — respiro mínimo, ícone+texto</div>
+        <div role="listitem"><code>--space-2</code> 0.5rem · 8px — elementos irmãos próximos</div>
+        <div role="listitem"><code>--space-3</code> 0.75rem · 12px — gap de botões e chips</div>
+        <div role="listitem"><code>--space-4</code> 1rem · 16px — padding padrão de card, gap de pilha</div>
+        <div role="listitem"><code>--space-5</code> 1.5rem · 24px — gap de grade, padding generoso</div>
+        <div role="listitem"><code>--space-6</code> 2rem · 32px — separação entre blocos</div>
+        <div role="listitem"><code>--space-7</code> 3rem · 48px — padding de seção no mobile</div>
+        <div role="listitem"><code>--space-8</code> 4.5rem · 72px — padding de seção no desktop</div>
+      </div>
+      <h3>Padding, margin e gap</h3>
+      <ul>
+        <li><strong>Padding</strong> é espaço <em>dentro</em> do componente (card, botão, seção). Quem define é o próprio componente.</li>
+        <li><strong>Margin</strong> é espaço <em>fora</em>, entre componentes. Prefira <code>gap</code> do pai a margin nos filhos — o pai controla o ritmo e nada colapsa.</li>
+        <li><strong>Gap</strong> é o padrão do YuKAS DS para separar irmãos, em flex e em grid.</li>
+        <li>Use propriedades lógicas (<code>margin-block</code>, <code>padding-inline</code>) para funcionar em RTL sem retrabalho.</li>
+      </ul>
+      <h3>Flex ou grid?</h3>
+      <p><strong>Flex = uma dimensão</strong> (linha <em>ou</em> coluna). <strong>Grid = duas dimensões</strong> (linhas <em>e</em> colunas ao mesmo tempo).</p>
+      <div class="ak-grid-2">
+        <article class="ak-card"><h3>Use flex quando…</h3>
+          <ul>
+            <li>Os itens fluem numa direção só: barra de navegação, fileira de botões, chips</li>
+            <li>O tamanho dos itens manda no layout (conteúdo variável, quebra de linha natural)</li>
+            <li>É alinhamento simples: centralizar, distribuir, empilhar com <code>.ak-stack</code></li>
+          </ul>
+          <p>Utilitários: <code>.ak-stack</code> (coluna), <code>.ak-cluster</code> (linha que quebra), <code>.ak-row</code> (extremos opostos)</p>
+        </article>
+        <article class="ak-card"><h3>Use grid quando…</h3>
+          <ul>
+            <li>Precisa alinhar linhas e colunas juntas: grades de cards, galerias, dashboards</li>
+            <li>As colunas devem ter tamanhos previsíveis e iguais entre linhas</li>
+            <li>É layout de página: sidebar + conteúdo, áreas nomeadas</li>
+          </ul>
+          <p>Utilitários: <code>.ak-grid</code>, <code>.ak-grid-2</code>, <code>.ak-grid-3</code> — responsivos com <code>auto-fit</code>, sem media query</p>
+        </article>
+      </div>
+      <h3>Regras rápidas</h3>
+      <ul>
+        <li>Container de leitura: <code>.ak-container</code> (máx. 1040px) com <strong>gutter</strong> lateral fluido <code>--gutter: clamp(1rem, 4vw, 1.5rem)</code> — 16px no celular, 24px no desktop</li>
+        <li><strong>Ritmo vertical</strong>: eyebrow cola no título (8px), título respira 12px até o texto, parágrafos separam 16px, subtítulo abre 32px acima dele e seção separa com padding de 40–72px. Margens sempre para baixo, nunca para cima (exceto subtítulo)</li>
+        <li>Seção: <code>.ak-section</code> com padding vertical <code>--space-7</code> no mobile e <code>--space-8</code> no desktop</li>
+        <li>Alvo de toque mínimo de 44px (<code>--touch-target</code>) em qualquer elemento interativo</li>
+        <li>Na dúvida entre flex e grid: se você pensou “colunas”, é grid; se pensou “fileira”, é flex</li>
+      </ul>
+    </div>
+    </section>
+
+  </main>
+
+<footer class="ak-footer">
+  <div class="ak-container" data-i18n="footer.text">YuKAS DS v0.1</div>
+</footer>
+
+<script type="module">
+// YuKAS DS — i18n mínimo (ESM)
+// Uso: <span data-i18n="actions.save"></span> + setLocale('en')
+// Regras: nenhum texto de interface hardcoded em componente;
+// datas/números/moeda sempre via Intl; dir=rtl automático.
+const messages = {
+  "pt-BR": {
+    "actions.save": "Salvar", "actions.cancel": "Cancelar", "actions.continue": "Continuar",
+    "actions.back": "Voltar", "actions.contact": "Falar comigo", "actions.theme": "Tema",
+    "actions.disabled": "Desabilitado",
+    "a11y.skipToContent": "Pular para o conteúdo",
+    "a11y.toggleTheme": "Alternar tema claro/escuro",
+    "a11y.mainNav": "Principal", "a11y.alertExamples": "Exemplos de alerta",
+    "form.required": "Campo obrigatório",
+    "feedback.success": "Tudo certo!", "feedback.error": "Algo deu errado.",
+    "nav.colors": "Cores", "nav.components": "Componentes", "nav.form": "Formulário",
+    "hero.eyebrow": "Design System · v0.1",
+    "hero.title": "Uma identidade para tudo que a gente criar.",
+    "hero.lead": "Tokens, componentes básicos e primitivos — acessíveis por leitor de tela, internacionalizados, responsivos e com conteúdo em HTML real para crawlers. Base Cloud Dancer, acento Aqua Splash, primária teal profundo.",
+    "hero.ctaComponents": "Ver componentes", "hero.ctaColors": "Ver cores",
+    "colors.title": "Cores",
+    "colors.lead": "Cloud Dancer (2026) como base, Aqua Splash (2027) como acento, teal profundo como primária com contraste AA.",
+    "swatch.cloud": "Cloud Dancer · base", "swatch.aqua": "Aqua Splash · acento",
+    "swatch.primary": "Primária", "swatch.primaryHover": "Primária hover",
+    "swatch.text": "Texto", "swatch.darkBg": "Fundo escuro",
+    "components.title": "Componentes",
+    "components.lead": "Botões, badges, cards e alertas em HTML semântico, foco visível e alvo de toque mínimo de 44px.",
+    "card.eyebrow": "Capacidade global",
+    "card.push": "Notificações reutilizáveis para qualquer time de produto.",
+    "card.surveys": "Validação de produto com usuários reais, sem reinventar a roda.",
+    "card.oauth": "Autenticação e autorização padronizadas para a plataforma.",
+    "alert.success": "Sucesso — site publicado.",
+    "alert.warning": "Atenção — domínio aguardando aprovação.",
+    "alert.error": "Erro — algo falhou e precisa de ação.",
+    "alert.info": "Info — novidade para você.",
+    "form.title": "Formulário acessível",
+    "form.lead": "Labels ligados aos campos, dicas e erros descritos para leitor de tela com aria-describedby.",
+    "form.name": "Nome", "form.nameHint": "Como você quer ser chamado.",
+    "form.email": "E-mail", "form.emailError": "Informe um e-mail válido.",
+    "form.subject": "Assunto", "form.subjectPlatform": "Plataforma",
+    "form.subjectProject": "Projeto", "form.subjectOther": "Outro",
+    "form.newsletter": "Quero receber novidades",
+    "footer.text": "YuKAS DS v0.1 · tokens + componentes acessíveis, i18n e responsivos · Cloud Dancer #F0EEE9 · Aqua Splash #85CFD2"
+  },
+  "en": {
+    "actions.save": "Save", "actions.cancel": "Cancel", "actions.continue": "Continue",
+    "actions.back": "Back", "actions.contact": "Contact me", "actions.theme": "Theme",
+    "actions.disabled": "Disabled",
+    "a11y.skipToContent": "Skip to content",
+    "a11y.toggleTheme": "Toggle light/dark theme",
+    "a11y.mainNav": "Main", "a11y.alertExamples": "Alert examples",
+    "form.required": "Required field",
+    "feedback.success": "All set!", "feedback.error": "Something went wrong.",
+    "nav.colors": "Colors", "nav.components": "Components", "nav.form": "Form",
+    "hero.eyebrow": "Design System · v0.1",
+    "hero.title": "One identity for everything we create.",
+    "hero.lead": "Tokens, basic and primitive components — screen-reader accessible, internationalized, responsive, with content in real HTML for crawlers. Cloud Dancer base, Aqua Splash accent, deep teal primary.",
+    "hero.ctaComponents": "View components", "hero.ctaColors": "View colors",
+    "colors.title": "Colors",
+    "colors.lead": "Cloud Dancer (2026) as the base, Aqua Splash (2027) as the accent, deep teal as the primary with AA contrast.",
+    "swatch.cloud": "Cloud Dancer · base", "swatch.aqua": "Aqua Splash · accent",
+    "swatch.primary": "Primary", "swatch.primaryHover": "Primary hover",
+    "swatch.text": "Text", "swatch.darkBg": "Dark background",
+    "components.title": "Components",
+    "components.lead": "Buttons, badges, cards and alerts in semantic HTML, visible focus and a minimum 44px touch target.",
+    "card.eyebrow": "Global capability",
+    "card.push": "Reusable notifications for any product team.",
+    "card.surveys": "Product validation with real users, without reinventing the wheel.",
+    "card.oauth": "Standardized authentication and authorization for the platform.",
+    "alert.success": "Success — site published.",
+    "alert.warning": "Warning — domain awaiting approval.",
+    "alert.error": "Error — something failed and needs action.",
+    "alert.info": "Info — something new for you.",
+    "form.title": "Accessible form",
+    "form.lead": "Labels tied to fields, hints and errors described for screen readers with aria-describedby.",
+    "form.name": "Name", "form.nameHint": "How you would like to be called.",
+    "form.email": "Email", "form.emailError": "Enter a valid email address.",
+    "form.subject": "Subject", "form.subjectPlatform": "Platform",
+    "form.subjectProject": "Project", "form.subjectOther": "Other",
+    "form.newsletter": "I want to receive updates",
+    "footer.text": "YuKAS DS v0.1 · tokens + accessible, i18n, responsive components · Cloud Dancer #F0EEE9 · Aqua Splash #85CFD2"
+  }
+};
+const RTL = new Set(["ar", "he", "fa", "ur"]);
+function setLocale(locale, root = document) {
+  const dict = messages[locale] ?? messages["pt-BR"];
+  root.documentElement.lang = locale;
+  root.documentElement.dir = RTL.has(locale.split("-")[0]) ? "rtl" : "ltr";
+  root.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  root.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+    const key = el.getAttribute("data-i18n-aria-label");
+    if (dict[key]) el.setAttribute("aria-label", dict[key]);
+  });
+}
+const formatCurrency = (value, locale = "pt-BR", currency = "BRL") =>
+  new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
+const formatDate = (date, locale = "pt-BR") =>
+  new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
+
+setLocale("pt-BR");
+
+const swatches = [
+  ["cloud-100","#F0EEE9","swatch.cloud"],["aqua-300","#85CFD2","swatch.aqua"],
+  ["teal-600","#14656E","swatch.primary"],["teal-700","#0E4F57","swatch.primaryHover"],
+  ["ink-900","#12242C","swatch.text"],["ink-950","#0A1A21","swatch.darkBg"]
+];
+document.getElementById("swatches").innerHTML = swatches.map(([n,h,u]) =>
+  `<article class="ak-card" style="padding:0;overflow:hidden">
+     <div style="height:84px;background:${h}" aria-hidden="true"></div>
+     <div style="padding:var(--space-4)"><h3 style="font-size:var(--text-base)">${n}</h3>
+     <p><code>${h}</code><br><span data-i18n="${u}"></span></p></div></article>`).join("");
+setLocale("pt-BR");
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const el = document.documentElement;
+  el.dataset.theme = el.dataset.theme === "dark" ? "" : "dark";
+  const img = document.getElementById("shisaImg");
+  if (img) img.src = el.dataset.theme === "dark" ? "shisa-dark.webp" : "shisa.webp";
+});
+new Image().src = "shisa-dark.webp";
+let locale = "pt-BR";
+document.getElementById("langBtn").addEventListener("click", (e) => {
+  locale = locale === "pt-BR" ? "en" : "pt-BR";
+  setLocale(locale);
+  e.currentTarget.textContent = locale === "pt-BR" ? "EN" : "PT-BR";
+  e.currentTarget.setAttribute("aria-label", locale === "pt-BR" ? "Switch to English" : "Mudar para português brasileiro");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+/* ============================================================
+   YuKAS DS — Design Tokens v0.1
+   Paleta inspirada nas cores Pantone:
+   - 2026 Cloud Dancer  #F0EEE9  (base / calma)
+   - 2027 Aqua Splash   #85CFD2  (acento / fluidez)
+   Primária: teal profundo derivado do Aqua Splash (contraste AA)
+   ============================================================ */
+
+:root {
+  /* --- Escala Cloud (neutros quentes, base Cloud Dancer) --- */
+  --cloud-50:  #FAF9F6;
+  --cloud-100: #F0EEE9; /* Cloud Dancer */
+  --cloud-200: #E4E1D8;
+  --cloud-300: #D2CEC1;
+  --cloud-400: #B3AE9D;
+  --cloud-500: #8F8A78;
+
+  /* --- Escala Aqua (Aqua Splash e vizinhos) --- */
+  --aqua-50:  #EFFAFA;
+  --aqua-100: #D9F2F3;
+  --aqua-200: #BCE7E9;
+  --aqua-300: #85CFD2; /* Aqua Splash */
+  --aqua-400: #57B4BA;
+  --aqua-500: #35969E;
+
+  /* --- Escala Teal (primária) --- */
+  --teal-100: #D3ECEC;
+  --teal-200: #A7D8D9;
+  --teal-300: #6FBCC0;
+  --teal-400: #3E9AA1;
+  --teal-500: #1F7E87;
+  --teal-600: #14656E; /* primária (fundo claro) */
+  --teal-700: #0E4F57; /* primária hover */
+  --teal-800: #0A3B42;
+  --teal-900: #062A30;
+
+  /* --- Escala Ink (texto / fundos escuros) --- */
+  --ink-500: #5A6B73;
+  --ink-700: #33454D;
+  --ink-800: #1E3038;
+  --ink-900: #12242C;
+  --ink-950: #0A1A21;
+
+  /* --- Semânticas --- */
+  --success: #1E7F5C;
+  --success-bg: #E2F3EC;
+  --warning: #9A6B12;
+  --warning-bg: #FBF0D9;
+  --error:   #B3372F;
+  --error-bg: #FBE7E5;
+  --info:    #1F6F9F;
+  --info-bg: #E3F0F8;
+
+  /* --- Papéis (tema claro) --- */
+  --bg:            var(--cloud-50);
+  --surface:       #FFFFFF;
+  --surface-2:     var(--cloud-100);
+  --border:        var(--cloud-200);
+  --text:          var(--ink-900);
+  --text-muted:    var(--ink-500);
+  --primary:       var(--teal-600);
+  --primary-hover: var(--teal-700);
+  --on-primary:    #FFFFFF;
+  --accent:        var(--aqua-300);
+  --accent-soft:   var(--aqua-100);
+  --link:          var(--teal-600);
+  --focus-ring:    var(--aqua-400);
+  --gradient-brand: linear-gradient(90deg, var(--teal-500), var(--aqua-300));
+}
+
+[data-theme="dark"] {
+  --bg:            var(--ink-950);
+  --surface:       var(--ink-900);
+  --surface-2:     var(--ink-800);
+  --border:        #24404A;
+  --text:          var(--cloud-100);
+  --text-muted:    #9DB4BA;
+  --primary:       var(--aqua-300);   /* Aqua Splash vira a estrela */
+  --primary-hover: var(--aqua-200);
+  --on-primary:    var(--ink-950);
+  --accent:        var(--aqua-300);
+  --accent-soft:   #12333B;
+  --link:          var(--aqua-300);
+  --focus-ring:    var(--aqua-300);
+  --success-bg: #10352A;
+  --warning-bg: #3A2E10;
+  --error-bg:   #3D1B18;
+  --info-bg:    #122F42;
+}
+
+/* --- Céu (terceira cor de apoio: azul do céu) --- */
+:root{
+  --sky-100:#E8EFF7; --sky-200:#CBDCEC; --sky-300:#98B4D4; /* Cerulean, Pantone 2000 */
+  --sky-400:#7298C2; --sky-500:#4F78A8;
+}
+
+/* --- Bengara (vermelho de Okinawa / Castelo de Shuri, Naha) ---
+   Pigmento tradicional de óxido de ferro (bengala) com óleo de tungue,
+   o vermelho profundo do Seiden de Shuri. */
+:root{
+  --bengara-100:#FBE9E2; --bengara-200:#F6C9B8; --bengara-300:#EE9A7E;
+  --bengara-400:#E2663F; --bengara-500:#D64524; /* vermelho Shuri */
+  --bengara-600:#B7371B; --bengara-700:#932B15;
+  --error:var(--bengara-700);
+  --error-bg:var(--bengara-100);
+}
+[data-theme="dark"]{ --error:#F0A58C; --error-bg:#3D1E14; }
+/* YuKAS DS — tokens de fundação (tipografia, espaço, forma, movimento) */
+:root {
+  /* Tipografia YuKAS DS: Sora (títulos) + Inter (texto) + JetBrains Mono (código),
+     com Noto Sans JP para japonês e fontes do sistema como reserva. */
+  --font-display: "Sora", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --text-xs: .78rem; --text-sm: .88rem; --text-base: 1rem; --text-lg: 1.13rem;
+  --text-xl: 1.35rem; --text-2xl: 1.8rem; --text-3xl: 2.4rem; --text-4xl: 3.4rem;
+  --leading-tight: 1.12; --leading-normal: 1.6;
+  --weight-normal: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-black: 800;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+
+  --radius-sm: .5rem; --radius-md: .9rem; --radius-lg: 1.25rem; --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(10,26,33,.08);
+  --shadow-md: 0 10px 30px rgba(10,26,33,.12);
+  --shadow-lg: 0 24px 60px rgba(10,26,33,.18);
+
+  --duration-fast: 120ms; --duration-normal: 220ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+  --container: 1040px;
+  --touch-target: 44px; /* mínimo acessível */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}
+/* YuKAS DS — base acessível e internacionalizada
+   - Propriedades lógicas (margin-inline etc.) para RTL funcionar
+   - Foco visível sempre, alvo de toque >= 44px, movimento reduzido respeitado */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);
+  font-size:var(--text-base);line-height:var(--leading-normal);
+  -webkit-font-smoothing:antialiased;transition:background var(--duration-normal),color var(--duration-normal)}
+h1,h2,h3{line-height:var(--leading-tight);letter-spacing:-.015em;margin:0}
+p{margin:0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-sm)}
+::selection{background:var(--accent);color:var(--ink-950)}
+.ak-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--space-5)}
+.ak-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ak-skip-link{position:absolute;inset-block-start:-100px;inset-inline-start:var(--space-4);z-index:100;
+  background:var(--primary);color:var(--on-primary);padding:var(--space-3) var(--space-5);
+  border-radius:var(--radius-pill);font-weight:var(--weight-bold)}
+.ak-skip-link:focus{inset-block-start:var(--space-4)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+h1,h2,h3,.ak-logo{font-family:var(--font-display);letter-spacing:-.02em}
+code,pre,kbd{font-family:var(--font-mono)}
+
+/* YuKAS DS — ritmo vertical e gutter
+   Gutter: respiro lateral do container. Ritmo: título cola no que apresenta,
+   texto respira, seção separa. Margens só para baixo (margin-block-end). */
+:root{--gutter:clamp(1rem,4vw,1.5rem)}
+.ak-container{padding-inline:var(--gutter)}
+h1,h2,h3{margin-block:0 var(--space-3)}
+.ak-eyebrow{margin-block:0 var(--space-2)}
+.ak-lead{margin-block:0 var(--space-5)}
+p{margin-block:0 var(--space-4)}
+ul,ol{margin-block:0 var(--space-4);padding-inline-start:var(--space-5)}
+li+li{margin-block-start:var(--space-1)}
+.ak-section h3{margin-block-start:var(--space-6)}
+.ak-section h3:first-of-type{margin-block-start:var(--space-5)}
+.ak-card h3{margin-block-start:0}
+.ak-card p:last-child,.ak-section p:last-child{margin-block-end:0}
+/* YuKAS DS — componentes básicos e primitivos (classes CSS, HTML semântico)
+   Regras: conteúdo sempre em HTML real (crawler-friendly), ARIA só onde
+   o HTML nativo não basta, textos via i18n (nada hardcoded no componente). */
+
+/* ---------- Botões ---------- */
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  min-height:var(--touch-target);padding:var(--space-3) var(--space-5);
+  border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;
+  font:inherit;font-weight:var(--weight-bold);font-size:.97rem;text-decoration:none;
+  transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast)}
+.ak-btn--primary{background:var(--primary);color:var(--on-primary)}
+.ak-btn--primary:hover{background:var(--primary-hover)}
+.ak-btn--ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.ak-btn--ghost:hover{border-color:var(--primary);color:var(--primary)}
+.ak-btn--accent{background:var(--accent);color:var(--ink-950)}
+.ak-btn--accent:hover{background:var(--aqua-200)}
+.ak-btn[disabled],.ak-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+
+/* ---------- Formulários ---------- */
+.ak-field{display:grid;gap:var(--space-2);margin-block-end:var(--space-4)}
+.ak-label{font-weight:var(--weight-medium);font-size:var(--text-sm)}
+.ak-hint{color:var(--text-muted);font-size:var(--text-sm)}
+.ak-error-text{color:var(--error);font-size:var(--text-sm);font-weight:var(--weight-medium)}
+.ak-input,.ak-select,.ak-textarea{width:100%;min-height:var(--touch-target);
+  padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);color:var(--text);font:inherit}
+.ak-input:hover,.ak-select:hover,.ak-textarea:hover{border-color:var(--cloud-400)}
+.ak-input[aria-invalid="true"],.ak-select[aria-invalid="true"]{border-color:var(--error)}
+.ak-check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--touch-target);cursor:pointer}
+.ak-check input{width:1.25rem;height:1.25rem;accent-color:var(--primary);flex:none}
+
+/* ---------- Superfícies ---------- */
+.ak-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:var(--space-5);box-shadow:var(--shadow-sm)}
+.ak-card h3{font-size:var(--text-lg);margin-block-end:var(--space-2)}
+.ak-card p{color:var(--text-muted)}
+.ak-eyebrow{color:var(--primary);font-weight:var(--weight-bold);letter-spacing:.14em;
+  text-transform:uppercase;font-size:var(--text-xs)}
+.ak-badge{display:inline-flex;align-items:center;gap:var(--space-1);border-radius:var(--radius-pill);
+  padding:var(--space-1) var(--space-3);font-size:var(--text-sm);font-weight:var(--weight-medium);
+  background:var(--accent-soft);color:var(--primary)}
+.ak-badge--neutral{background:var(--surface-2);color:var(--text-muted)}
+.ak-alert{border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);font-size:.97rem}
+.ak-alert--success{background:var(--success-bg);color:var(--success)}
+.ak-alert--warning{background:var(--warning-bg);color:var(--warning)}
+.ak-alert--error{background:var(--error-bg);color:var(--error)}
+.ak-alert--info{background:var(--info-bg);color:var(--info)}
+
+/* ---------- Estrutura ---------- */
+.ak-header{position:sticky;inset-block-start:0;z-index:10;border-block-end:1px solid var(--border);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.ak-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding-block:var(--space-3)}
+.ak-logo{white-space:nowrap;font-weight:var(--weight-black);font-size:var(--text-lg);color:var(--text);text-decoration:none}
+.ak-logo .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
+.ak-nav ul a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
+.ak-nav ul a:hover{color:var(--text)}
+@media(max-width:900px){.ak-nav ul{display:none}}
+.ak-hero{padding-block:var(--space-8)}
+.ak-hero h1{font-size:clamp(var(--text-3xl),6vw,var(--text-4xl))}
+.ak-hero .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ak-lead{color:var(--text-muted);font-size:var(--text-lg);max-width:38em;margin-block:var(--space-5)}
+.ak-section{padding-block:var(--space-7)}
+.ak-section--alt{background:var(--surface-2);border-block:1px solid var(--border)}
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4)}
+.ak-footer{border-block-start:1px solid var(--border);padding-block:var(--space-5);
+  color:var(--text-muted);font-size:var(--text-sm)}
+
+/* YuKAS DS — layout: espaçamento, flex e grid
+   Regra: flex = uma dimensão (linha OU coluna); grid = duas dimensões (linhas E colunas). */
+.ak-stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.ak-stack--sm{gap:var(--space-2)} .ak-stack--lg{gap:var(--space-6)}
+.ak-cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.ak-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.ak-grid-2{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.ak-grid-3{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-pad{padding:var(--space-5)} .ak-pad-sm{padding:var(--space-3)} .ak-pad-lg{padding:var(--space-7)}
+.ak-mt{margin-block-start:var(--space-5)} .ak-mb{margin-block-end:var(--space-5)}
+
+/* YuKAS DS — estilo Ryukyu/Bingata orgânico
+   Tecido tingido de Okinawa: papel washi, formas orgânicas, onda e espiral,
+   sombra quente, costura tracejada. Diferente do Material: textura e alma. */
+body{background-image:radial-gradient(rgba(20,101,110,.045) 1px,transparent 1.4px);background-size:22px 22px}
+[data-theme="dark"] body{background-image:radial-gradient(rgba(133,207,210,.06) 1px,transparent 1.4px)}
+.ak-card{border-radius:1.4rem 2rem 1.4rem 2.2rem/2rem 1.4rem 2.2rem 1.4rem;
+  box-shadow:0 6px 0 -2px rgba(214,69,36,.14),0 18px 34px rgba(10,26,33,.10);
+  border:1.5px solid color-mix(in srgb,var(--border) 70%,var(--bengara-300))}
+.ak-btn{border-radius:999px 999px 999px 14px}
+.ak-btn--primary{box-shadow:0 4px 0 var(--teal-700)}
+.ak-btn--primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-700)}
+.ak-badge{border-radius:999px 999px 999px 6px}
+.ak-eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--bengara-600)}
+[data-theme="dark"] .ak-eyebrow{color:var(--bengara-300)}
+.ak-section--alt{background-image:radial-gradient(rgba(214,69,36,.05) 1.2px,transparent 1.6px);background-size:26px 26px}
+input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
+.ak-header{border-block-end:2px dashed color-mix(in srgb,var(--bengara-400) 45%,transparent)}
+/* YuKAS DS — responsivo
+   Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
+   Tipografia e espaçamento fluidos com clamp(); grades que se
+   adaptam sem media query via auto-fit; container queries para
+   componentes que vivem em larguras diferentes (cards, hero). */
+:root{
+  --bp-sm:640px; --bp-md:900px; --bp-lg:1200px;
+  --gutter:clamp(1rem,4vw,1.5rem);
+  --section-space:clamp(2.5rem,8vw,4.5rem);
+}
+.ak-container{padding-inline:var(--gutter)}
+.ak-section{padding-block:var(--section-space)}
+.ak-hero{padding-block:clamp(3rem,10vw,5.5rem)}
+.ak-hero h1{font-size:clamp(2rem,1.4rem + 4.5vw,3.4rem)}
+.ak-lead{font-size:clamp(1rem,.95rem + .6vw,1.13rem)}
+.ak-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.ak-split{display:grid;gap:var(--space-6);grid-template-columns:1fr}
+@media(min-width:900px){.ak-split{grid-template-columns:1.5fr 1fr;align-items:center}}
+.ak-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.ak-actions .ak-btn{flex:1 1 auto}
+@media(min-width:640px){.ak-actions .ak-btn{flex:0 0 auto}}
+img,video{max-width:100%;height:auto}
+/* Componente responde ao contêiner, não só à janela */
+.ak-card-region{container-type:inline-size}
+@container (max-width:360px){.ak-card{padding:var(--space-4)}}
+/* YuKAS DS — animações
+   Linguagem de movimento: fluida como água (Aqua Splash) — sobe suave,
+   sem bounce exagerado. Progressive enhancement: o conteúdo nasce visível
+   no HTML (crawler/leitor de tela); a animação só entra via JS (.ak-anim)
+   e some por completo com prefers-reduced-motion. */
+:root{
+  --ease-fluid:cubic-bezier(.22,.9,.28,1);
+  --duration-reveal:640ms;
+  --stagger:90ms;
+}
+@keyframes ak-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ak-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ak-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Entrada escalonada (hero) */
+.ak-anim .ak-rise{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+.ak-anim .ak-rise-1{animation-delay:calc(var(--stagger)*1)}
+.ak-anim .ak-rise-2{animation-delay:calc(var(--stagger)*2)}
+.ak-anim .ak-rise-3{animation-delay:calc(var(--stagger)*3)}
+.ak-anim .ak-rise-4{animation-delay:calc(var(--stagger)*4)}
+
+/* Revelação ao rolar */
+.ak-anim .ak-reveal{opacity:0}
+.ak-anim .ak-reveal.is-visible{animation:ak-rise var(--duration-reveal) var(--ease-fluid) both}
+
+/* Gradiente da marca fluindo (logo, destaques) */
+.ak-anim .grad{background-size:200% 200%;animation:ak-gradient-flow 7s ease-in-out infinite}
+
+/* Foto flutuando de leve */
+.ak-anim .ak-float{animation:ak-float 6s ease-in-out infinite}
+
+/* Micro-interações */
+.ak-card{transition:transform var(--duration-normal) var(--ease-fluid),box-shadow var(--duration-normal) var(--ease-fluid),border-color var(--duration-normal)}
+.ak-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--aqua-300)}
+.ak-btn{transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast),transform var(--duration-fast) var(--ease-fluid),box-shadow var(--duration-fast)}
+.ak-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ak-btn:active{transform:translateY(0);box-shadow:none}
+.ak-badge{transition:transform var(--duration-fast) var(--ease-fluid)}
+.ak-badge:hover{transform:translateY(-2px)}
+.ak-nav ul a{position:relative}
+.ak-nav ul a::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-4px;height:2px;width:0;
+  background:var(--gradient-brand);border-radius:var(--radius-pill);transition:width var(--duration-normal) var(--ease-fluid)}
+.ak-nav ul a:hover::after,.ak-nav ul a:focus-visible::after{width:100%}
+
+@media (prefers-reduced-motion: reduce){
+  .ak-anim .ak-rise,.ak-anim .ak-reveal,.ak-anim .grad,.ak-anim .ak-float{animation:none!important;opacity:1!important;transform:none!important}
+  .ak-card:hover,.ak-btn:hover,.ak-badge:hover{transform:none}
+}
+
+/* ---------- Hero: céu e água (Cloud Dancer + Aqua Splash) ---------- */
+.ak-hero{position:relative;overflow:hidden;isolation:isolate}
+.ak-hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--sky-200) 0%,var(--sky-100) 34%,var(--aqua-100) 68%,var(--aqua-200) 100%)}
+[data-theme="dark"] .ak-hero-bg{
+  background:linear-gradient(180deg,var(--ink-950) 0%,var(--teal-900) 58%,var(--teal-800) 100%)}
+/* Nuvens: manchas suaves à deriva */
+.ak-cloud{position:absolute;border-radius:50%;filter:blur(26px);opacity:.95;
+  background:radial-gradient(closest-side,#ffffff 55%,rgba(255,255,255,.55) 78%,transparent);
+  box-shadow:0 18px 34px rgba(74,147,220,.20)}
+[data-theme="dark"] .ak-cloud{opacity:.16}
+.ak-cloud--1{width:46vw;height:22vw;inset-block-start:-6vw;inset-inline-start:-8vw;animation:ak-dance 9s ease-in-out infinite}
+.ak-cloud--2{width:38vw;height:18vw;inset-block-start:2vw;inset-inline-end:-10vw;animation:ak-dance 12s ease-in-out -4s infinite reverse}
+.ak-cloud--3{width:30vw;height:14vw;inset-block-start:12vw;inset-inline-start:34vw;opacity:.6;animation:ak-dance 15s ease-in-out -8s infinite}
+@keyframes ak-dance{
+  0%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+  25%{transform:translate(3.5vw,-1.4vw) rotate(1.4deg) scale(1.05)}
+  50%{transform:translate(6vw,.6vw) rotate(-1deg) scale(.97)}
+  75%{transform:translate(3vw,1.6vw) rotate(1.2deg) scale(1.04)}
+  100%{transform:translate(0,0) rotate(-1.2deg) scale(1)}
+}
+/* Água: ondas em camadas deslizando na base do hero */
+.ak-waves{position:absolute;inset-inline:0;inset-block-end:-2px;height:110px;overflow:hidden}
+.ak-wave{position:absolute;inset-block-end:0;inset-inline-start:0;width:200%;height:100%;
+  background-repeat:repeat-x;background-size:50% 100%}
+.ak-wave--back{opacity:.45;animation:ak-wave-slide 16s linear infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C100,20 200,100 300,60 C400,20 500,100 600,60 L600,110 L0,110 Z' fill='%2385CFD2'/%3E%3C/svg%3E")}
+.ak-wave--front{opacity:.75;animation:ak-wave-slide 9s linear infinite reverse;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath d='M0,75 C120,40 220,105 320,75 C420,45 520,105 600,75 L600,110 L0,110 Z' fill='%2335969E'/%3E%3C/svg%3E")}
+@keyframes ak-wave-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  .ak-cloud,.ak-wave{animation:none!important}
+}
