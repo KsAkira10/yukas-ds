@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YuKAS DS — Design System v0.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/favicon.png">
 <meta name="description" content="Design system do Akira Uehara: tokens, componentes acessíveis, internacionalizados e responsivos. Cloud Dancer + Aqua Splash.">
 <style>/* ============================================================
    YuKAS DS — Design Tokens v0.1
@@ -422,7 +422,7 @@ img,video{max-width:100%;height:auto}
       <p class="ak-eyebrow" data-i18n="hero.eyebrow">Design System · v0.1</p>
       <h1 data-i18n="hero.title">Uma identidade para tudo que a gente criar.</h1>
       <p class="ak-lead" data-i18n="hero.lead">Tokens</p>
-      <figure class="ak-mb"><img id="shisaImg" src="shisa.webp" alt="Shisa, mascote do YuKAS DS, guardião de Okinawa sobre telhas vermelhas" width="360" height="450" style="max-width:min(360px,100%);height:auto;border-radius:var(--radius-lg)"></figure>
+      <figure class="ak-mb"><img id="shisaImg" src="https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa.webp" alt="Shisa, mascote do YuKAS DS, guardião de Okinawa sobre telhas vermelhas" width="360" height="450" style="max-width:min(360px,100%);height:auto;border-radius:var(--radius-lg)"></figure>
       <div class="ak-actions">
         <a class="ak-btn ak-btn--primary" href="#componentes" data-i18n="hero.ctaComponents">Ver componentes</a>
         <a class="ak-btn ak-btn--ghost" href="#cores" data-i18n="hero.ctaColors">Ver cores</a>
@@ -716,9 +716,9 @@ document.getElementById("themeBtn").addEventListener("click", () => {
   const el = document.documentElement;
   el.dataset.theme = el.dataset.theme === "dark" ? "" : "dark";
   const img = document.getElementById("shisaImg");
-  if (img) img.src = el.dataset.theme === "dark" ? "shisa-dark.webp" : "shisa.webp";
+  if (img) img.src = el.dataset.theme === "dark" ? "https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa-dark.webp" : "https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa.webp";
 });
-new Image().src = "shisa-dark.webp";
+new Image().src = "https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa-dark.webp";
 let locale = "pt-BR";
 document.getElementById("langBtn").addEventListener("click", (e) => {
   locale = locale === "pt-BR" ? "en" : "pt-BR";
