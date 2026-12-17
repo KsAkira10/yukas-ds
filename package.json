@@ -5,15 +5,40 @@
   "license": "MIT",
   "author": "Akira Uehara",
   "homepage": "https://akira-micro-01.tail3c64e1.ts.net/ds/",
-  "repository": { "type": "git", "url": "https://github.com/KsAkira10/yukas-ds.git" },
-  "main": "src/yukas-ds.css",
-  "style": "src/yukas-ds.css",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KsAkira10/yukas-ds.git"
+  },
+  "main": "dist/yukas-ds.css",
+  "style": "dist/yukas-ds.css",
   "exports": {
-    ".": "./src/yukas-ds.css",
+    ".": "./dist/yukas-ds.css",
     "./tokens": "./src/tokens.css",
     "./i18n": "./src/i18n.js"
   },
-  "files": ["src", "assets", "README.md", "LICENSE"],
-  "keywords": ["design-system", "css", "tokens", "okinawa", "shisa", "acessibilidade", "i18n"],
-  "sideEffects": ["*.css"]
+  "files": [
+    "dist",
+    "src",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "design-system",
+    "css",
+    "tokens",
+    "okinawa",
+    "shisa",
+    "acessibilidade",
+    "i18n"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs",
+    "prepublishOnly": "npm test"
+  }
 }
