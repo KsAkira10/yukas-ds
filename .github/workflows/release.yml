@@ -1,0 +1,65 @@
+name: Release — build, test, changelog, version, publish
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Tipo de versão (atual = publica a versão do package.json)"
+        type: choice
+        options: [atual, patch, minor, major]
+        default: atual
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Build e testes
+        run: npm test
+      - name: Versionar
+        id: version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.bump }}" = "atual" ]; then
+            VERSION=$(node -p "require('./package.json').version")
+          else
+            NEW=$(npm version ${{ inputs.bump }} --no-git-tag-version)
+            VERSION=${NEW#v}
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Gerar changelog
+        if: inputs.bump != 'atual'
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+          DATE=$(date +%F)
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          {
+            echo "# Changelog"; echo ""
+            echo "## $VERSION — $DATE"; echo ""
+            if [ -n "$LAST_TAG" ]; then git log --pretty="- %s" "$LAST_TAG"..HEAD; else git log --pretty="- %s" -20; fi
+            echo ""
+            tail -n +2 CHANGELOG.md
+          } > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
+      - name: Commit, tag e push
+        run: |
+          git add package.json CHANGELOG.md
+          git diff --cached --quiet || git commit -m "release: v${{ steps.version.outputs.version }}"
+          git tag "v${{ steps.version.outputs.version }}"
+          git push && git push --tags
+      - name: Publicar no npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Criar release no GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          generate_release_notes: true
