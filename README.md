@@ -7,17 +7,17 @@ Pronuncia-se **“iu-KÁ-sa DÉ-ssu”**: *YuKAS Desu!* — “É a YuKAS!” em
 ## Instalação
 
 ```bash
-npm install yukas-ds
+npm install @yukas/design-system
 ```
 
 ```css
-@import "yukas-ds";
+@import "@yukas/design-system";
 ```
 
 Ou só os tokens:
 
 ```css
-@import "yukas-ds/tokens";
+@import "@yukas/design-system/tokens";
 ```
 
 ## Identidade

@@ -10,7 +10,7 @@ check("bundle contém componentes", bundle.includes(".ak-btn") && bundle.include
 check("bundle contém layout", bundle.includes(".ak-stack") && bundle.includes(".ak-grid-3"));
 check("tipografia Sora/Inter", bundle.includes('"Sora"') && bundle.includes('"Inter"'));
 check("dark theme", bundle.includes('[data-theme="dark"]'));
-check("package name/version", pkg.name === "yukas-ds" && /^\d+\.\d+\.\d+$/.test(pkg.version));
+check("package name/version", pkg.name === "@yukas/design-system" && /^\d+\.\d+\.\d+$/.test(pkg.version));
 check("README e LICENSE", existsSync(new URL("../README.md", import.meta.url)) && existsSync(new URL("../LICENSE", import.meta.url)));
 if (fail) { console.error(`${fail} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes passaram 🦁");
