@@ -287,6 +287,19 @@ input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
 .ak-navbar__actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
 @media(max-width:900px){.ak-navbar__links{display:none}}
 
+/* Barra inferior (celular) */
+.ak-bottom-nav{display:none}
+@media(max-width:900px){
+  .ak-bottom-nav{display:flex;position:fixed;inset-inline:12px;inset-block-end:calc(12px + env(safe-area-inset-bottom));z-index:20;
+    background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);
+    border:1px solid var(--border);border-radius:999px 999px 999px 20px;
+    box-shadow:0 10px 30px rgb(18 36 44/.18);padding:6px;gap:2px}
+  .ak-bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;
+    font-size:.68rem;font-weight:600;color:var(--text-muted);text-decoration:none;border-radius:999px;white-space:nowrap}
+  .ak-bottom-nav a:active,.ak-bottom-nav a:hover{color:var(--primary);background:color-mix(in srgb,var(--aqua-300) 25%,transparent)}
+  body{padding-block-end:92px}
+}
+
 /* YuKAS DS — responsivo
    Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
    Tipografia e espaçamento fluidos com clamp(); grades que se
