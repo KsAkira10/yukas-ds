@@ -1,3 +1,10 @@
+## [0.0.1](https://github.com/KsAkira10/yukas-ds/compare/v0.0.0...v0.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* versão beta 0.x para a primeira publicação ([9e47d6d](https://github.com/KsAkira10/yukas-ds/commit/9e47d6dbaf84c97ad966b965aaf6424c26c7e9bb))
+
 # 1.0.0 (2026-12-18)
 
 
