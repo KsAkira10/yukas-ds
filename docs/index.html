@@ -699,7 +699,7 @@ img,video{max-width:100%;height:auto}
   <div class="ak-container"><p><a href="https://ksakira10.github.io/" data-i18n-html="footer.institutional">Institucional</a> · <a href="https://github.com/KsAkira10/yukas-ds">GitHub</a></p></div>
 </footer>
 <div class="ak-container" style="padding-block:var(--space-3)"><span class="ak-badge" id="visitCount" aria-label="Visitas" data-i18n-aria-label="a11y.visits">👀 …</span></div>
-<script>window.goatcounter={};window.addEventListener("load",function(){var t=setInterval(function(){if(window.goatcounter.visit_count){clearInterval(t);window.goatcounter.visit_count({append:"#visitCount",type:"html",no_branding:true,attr:{}});}},300);setTimeout(function(){clearInterval(t)},8000);});</script>
+<script>fetch("https://yukas.goatcounter.com/counter/TOTAL.json").then(r=>r.json()).then(d=>{document.getElementById("visitCount").textContent="👀 "+d.count+" visitas";}).catch(()=>{});</script>
 
 
 <script type="module">
