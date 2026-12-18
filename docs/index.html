@@ -740,6 +740,9 @@ setLocale("pt-BR");
 document.getElementById("themeBtn").addEventListener("click", () => {
   const el = document.documentElement;
   el.dataset.theme = el.dataset.theme === "dark" ? "" : "dark";
+  const _d = el.dataset.theme === "dark";
+  document.querySelector(".ak-icon-sun").style.display = _d ? "none" : "inline-flex";
+  document.querySelector(".ak-icon-moon").style.display = _d ? "inline-flex" : "none";
   const img = document.getElementById("shisaImg");
   if (img) img.src = el.dataset.theme === "dark" ? "https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa-dark.webp" : "https://raw.githubusercontent.com/KsAkira10/yukas-ds/main/assets/shisa.webp";
 });
