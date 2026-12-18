@@ -645,6 +645,51 @@ img,video{max-width:100%;height:auto}
     </div>
     </section>
 
+  
+    <section class="ak-section" id="semantica" aria-labelledby="semantica-titulo">
+    <div class="ak-container">
+      <p class="ak-eyebrow">Fundamentos</p>
+      <h2 id="semantica-titulo">Layout semântico</h2>
+      <p class="ak-lead">Regras de construção de layout do YuKAS DS: o HTML descreve o significado, o CSS descreve a aparência. Quem lê — pessoa, leitor de tela, Googlebot ou LLM — entende a página sem ver o visual.</p>
+      <h3>1. Estrutura da página</h3>
+      <ul>
+        <li>Um único <code>&lt;h1&gt;</code> por página; títulos descem sem pular nível (h2 → h3).</li>
+        <li>Landmarks sempre: <code>&lt;header&gt;</code>, <code>&lt;nav aria-label&gt;</code>, <code>&lt;main id="conteudo"&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+        <li>Skip link como primeiro elemento focável, apontando para o <code>&lt;main&gt;</code>.</li>
+        <li>Seções com <code>&lt;section aria-labelledby&gt;</code> ligada ao seu título; conteúdo independente vira <code>&lt;article&gt;</code>.</li>
+      </ul>
+      <h3>2. Elemento certo para cada ação</h3>
+      <ul>
+        <li>Navega para outro lugar → <code>&lt;a href&gt;</code>. Executa ação na página → <code>&lt;button type="button"&gt;</code>. Nunca div clicável.</li>
+        <li>Listas de verdade usam <code>&lt;ul&gt;/&lt;ol&gt;</code>; dados tabulares, <code>&lt;table&gt;</code> com <code>&lt;th scope&gt;</code>.</li>
+        <li>Formulário: todo campo com <code>&lt;label for&gt;</code>, erro ligado por <code>aria-describedby</code>, agrupamentos com <code>&lt;fieldset&gt;/&lt;legend&gt;</code>.</li>
+        <li>Imagem informativa tem <code>alt</code> descritivo; decorativa, <code>alt=""</code> e <code>aria-hidden="true"</code>.</li>
+      </ul>
+      <h3>3. Layout sem quebrar</h3>
+      <ul>
+        <li>Flex para uma dimensão (navbar, ações, chips); grid para duas (cards, galerias). Colunas = grid, fileira = flex.</li>
+        <li>Espaço entre irmãos é <code>gap</code> do pai, não margin dos filhos. Só tokens da escala de 4px.</li>
+        <li>Header nunca quebra: marca fixa, ações agrupadas e compactas, links somem no celular e a navegação vai para a barra inferior.</li>
+        <li>Propriedades lógicas (<code>margin-inline</code>, <code>padding-block</code>) para RTL funcionar sem retrabalho.</li>
+        <li>Alvo de toque mínimo de 44px; foco visível sempre; <code>prefers-reduced-motion</code> desliga animação.</li>
+      </ul>
+      <h3>4. Conteúdo legível por máquinas</h3>
+      <ul>
+        <li>Página pública nasce com o texto em HTML real (pt-BR), nada de conteúdo só em JavaScript ou shadow DOM.</li>
+        <li>i18n traduz todos os textos visíveis, alt e aria-labels; o atributo <code>lang</code> muda junto.</li>
+        <li>Meta description, canonical, Open Graph e JSON-LD em toda página pública.</li>
+        <li>Página atrás de autenticação pode ser SPA; pública, nunca.</li>
+      </ul>
+      <h3>5. Checklist antes de publicar</h3>
+      <ul>
+        <li>Tab percorre a página em ordem lógica e o foco aparece.</li>
+        <li>Leitor de tela anuncia landmarks, títulos e botões com nome.</li>
+        <li>Celular estreito, Fold aberto e desktop sem quebra nem rolagem horizontal.</li>
+        <li>Claro e escuro, pt-BR e inglês conferidos no render — não só no status 200.</li>
+      </ul>
+    </div>
+    </section>
+
   </main>
 
 <footer class="ak-footer">
