@@ -1,3 +1,10 @@
+## [0.0.3](https://github.com/KsAkira10/yukas-ds/compare/v0.0.2...v0.0.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **docs:** alinhamento dos itens do menu e da navbar ([9304ad1](https://github.com/KsAkira10/yukas-ds/commit/9304ad1946086beab0d7bab61ce91e8fa691a583))
+
 ## [0.0.2](https://github.com/KsAkira10/yukas-ds/compare/v0.0.1...v0.0.2) (2026-12-18)
 
 
