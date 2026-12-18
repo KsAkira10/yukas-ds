@@ -292,7 +292,7 @@ input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
 /* Navbar: barra de navegação que nunca quebra o layout */
 .ak-navbar{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-4);min-height:64px}
 .ak-navbar__brand{flex:none;white-space:nowrap}
-.ak-navbar__links{display:flex;flex-wrap:nowrap;gap:var(--space-4);list-style:none;margin:0;padding:0;overflow:hidden}
+.ak-navbar__links{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-4);list-style:none;margin:0;padding:0;overflow:hidden}
 .ak-navbar__actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
 @media(max-width:900px){.ak-navbar__links{display:none}}
 
@@ -468,9 +468,6 @@ img,video{max-width:100%;height:auto}
       <p class="ak-eyebrow" data-i18n-html="name.eyebrow">O nome</p>
       <h2 id="origem-nome-titulo">YuKAS DS — YuKAS Desu!</h2>
       <p data-i18n-html="name.intro"><strong>YuKAS</strong> é a empresa da família: <strong>Yu</strong>na, <strong>K</strong>aito, <strong>A</strong>kira e <strong>S</strong>ayaka — os nomes japoneses de cada integrante. O <strong>DS</strong> é o Design System, e o trocadilho é a pronúncia: em japonês, <em>desu</em> (です) é a forma educada de dizer “é / somos”. Então o sistema se apresenta sozinho: <strong>“YuKAS Desu!” — “É a YuKAS!”</strong></p>
-      <h3>Navbar</h3><p>Barra de navegação que nunca quebra o layout: marca fixa, links somem no celular e ações sempre juntas à direita.</p>
-      <div class="ak-card" style="padding:0;overflow:hidden"><nav class="ak-navbar" style="padding-inline:var(--space-4)" aria-label="Exemplo"><a class="ak-logo ak-navbar__brand" href="#">YuKAS <span class="grad">DS</span></a><ul class="ak-navbar__links"><li><a href="#cores">Cores</a></li><li><a href="#assets">Assets</a></li></ul><div class="ak-navbar__actions"><button class="ak-btn ak-btn--ghost" type="button">🇺🇸</button></div></nav></div>
-      <p><code>.ak-navbar</code> · <code>.ak-navbar__brand</code> · <code>.ak-navbar__links</code> · <code>.ak-navbar__actions</code></p>
       <h3 data-i18n-html="name.pronounceTitle">Como pronunciar</h3>
       <p data-i18n-html="name.pronounceIntro">Em japonês não existe “s” mudo nem consoante final solta: toda sílaba termina em vogal. O <strong>S</strong> final de YuKAS é o “Sa” de <strong>Sa</strong>yaka: pronuncia-se com o “a” aberto, como sílaba completa. Já o fim de <em>desu</em> tem o “u” sussurrado, soando “dess”. A pronúncia fica assim:</p>
       <p style="font-size:var(--text-xl)"><strong>YuKAS DS</strong> → <strong>“iu-KÁ-sa DÉ-ssu”</strong> <span lang="ja">(ユーカスです)</span></p>
@@ -496,6 +493,9 @@ img,video{max-width:100%;height:auto}
     <div class="ak-container">
       <h2 id="comp-titulo" data-i18n="components.title">Componentes</h2>
       <p class="ak-lead" data-i18n="components.lead">Componentes</p>
+      <h3>Navbar</h3><p>Barra de navegação que nunca quebra o layout: marca fixa, links somem no celular e ações sempre juntas à direita.</p>
+      <div class="ak-card" style="padding:0;overflow:hidden"><nav class="ak-navbar" style="padding-inline:var(--space-4)" aria-label="Exemplo"><a class="ak-logo ak-navbar__brand" href="#">YuKAS <span class="grad">DS</span></a><ul class="ak-navbar__links"><li><a href="#cores">Cores</a></li><li><a href="#assets">Assets</a></li></ul><div class="ak-navbar__actions"><button class="ak-btn ak-btn--ghost" type="button">🇺🇸</button></div></nav></div>
+      <p><code>.ak-navbar</code> · <code>.ak-navbar__brand</code> · <code>.ak-navbar__links</code> · <code>.ak-navbar__actions</code></p>
       <div class="ak-actions ak-mb">
         <button class="ak-btn ak-btn--primary" data-i18n="actions.save">Salvar</button>
         <button class="ak-btn ak-btn--accent" data-i18n="actions.continue">Continuar</button>
