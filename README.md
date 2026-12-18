@@ -45,7 +45,7 @@ Sora (títulos) · Inter (texto) · JetBrains Mono (código) · Noto Sans JP (ja
 
 ## Documentação
 
-https://ksakira10.github.io/yukas-ds/
+https://yukas-br.github.io/yukas-ds/
 
 ## Licença
 
