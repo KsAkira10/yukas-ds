@@ -300,6 +300,8 @@ input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
   body{padding-block-end:92px}
 }
 
+section[id]{scroll-margin-top:96px}
+
 /* YuKAS DS — responsivo
    Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
    Tipografia e espaçamento fluidos com clamp(); grades que se

@@ -119,3 +119,5 @@ input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
   .ak-bottom-nav a:active,.ak-bottom-nav a:hover{color:var(--primary);background:color-mix(in srgb,var(--aqua-300) 25%,transparent)}
   body{padding-block-end:92px}
 }
+
+section[id]{scroll-margin-top:96px}
