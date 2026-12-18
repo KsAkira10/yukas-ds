@@ -105,6 +105,7 @@
   --error-bg:var(--bengara-100);
 }
 [data-theme="dark"]{ --error:#F0A58C; --error-bg:#3D1E14; }
+
 /* YuKAS DS — tokens de fundação (tipografia, espaço, forma, movimento) */
 :root {
   /* Tipografia YuKAS DS: Sora (títulos) + Inter (texto) + JetBrains Mono (código),
@@ -133,6 +134,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-fast: 0ms; --duration-normal: 0ms; }
 }
+
 /* YuKAS DS — base acessível e internacionalizada
    - Propriedades lógicas (margin-inline etc.) para RTL funcionar
    - Foco visível sempre, alvo de toque >= 44px, movimento reduzido respeitado */
@@ -175,6 +177,7 @@ li+li{margin-block-start:var(--space-1)}
 .ak-section h3:first-of-type{margin-block-start:var(--space-5)}
 .ak-card h3{margin-block-start:0}
 .ak-card p:last-child,.ak-section p:last-child{margin-block-end:0}
+
 /* YuKAS DS — componentes básicos e primitivos (classes CSS, HTML semântico)
    Regras: conteúdo sempre em HTML real (crawler-friendly), ARIA só onde
    o HTML nativo não basta, textos via i18n (nada hardcoded no componente). */
@@ -232,6 +235,9 @@ li+li{margin-block-start:var(--space-1)}
 .ak-nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
 .ak-nav ul a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
 .ak-nav ul a:hover{color:var(--text)}
+.ak-nav{flex-wrap:nowrap}.ak-nav-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
+.ak-nav-actions .ak-btn{flex:none;white-space:nowrap}
+@media(max-width:640px){.ak-nav{gap:var(--space-3)}.ak-nav-actions .ak-btn{padding-inline:var(--space-3);min-height:40px}}
 @media(max-width:900px){.ak-nav ul{display:none}}
 .ak-hero{padding-block:var(--space-8)}
 .ak-hero h1{font-size:clamp(var(--text-3xl),6vw,var(--text-4xl))}
@@ -271,6 +277,16 @@ body{background-image:radial-gradient(rgba(20,101,110,.045) 1px,transparent 1.4p
 .ak-section--alt{background-image:radial-gradient(rgba(214,69,36,.05) 1.2px,transparent 1.6px);background-size:26px 26px}
 input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
 .ak-header{border-block-end:2px dashed color-mix(in srgb,var(--bengara-400) 45%,transparent)}
+
+.ak-icon-moon{display:none}[data-theme=dark] .ak-icon-sun{display:none}[data-theme=dark] .ak-icon-moon{display:inline-flex}
+
+/* Navbar: barra de navegação que nunca quebra o layout */
+.ak-navbar{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-4);min-height:64px}
+.ak-navbar__brand{flex:none;white-space:nowrap}
+.ak-navbar__links{display:flex;flex-wrap:nowrap;gap:var(--space-4);list-style:none;margin:0;padding:0;overflow:hidden}
+.ak-navbar__actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
+@media(max-width:900px){.ak-navbar__links{display:none}}
+
 /* YuKAS DS — responsivo
    Breakpoints: sm 640 · md 900 · lg 1200 (mobile-first)
    Tipografia e espaçamento fluidos com clamp(); grades que se
@@ -296,6 +312,7 @@ img,video{max-width:100%;height:auto}
 /* Componente responde ao contêiner, não só à janela */
 .ak-card-region{container-type:inline-size}
 @container (max-width:360px){.ak-card{padding:var(--space-4)}}
+
 /* YuKAS DS — animações
    Linguagem de movimento: fluida como água (Aqua Splash) — sobe suave,
    sem bounce exagerado. Progressive enhancement: o conteúdo nasce visível
