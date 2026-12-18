@@ -45,7 +45,7 @@ Sora (títulos) · Inter (texto) · JetBrains Mono (código) · Noto Sans JP (ja
 
 ## Documentação
 
-https://akira-micro-01.tail3c64e1.ts.net/ds/
+https://ksakira10.github.io/yukas-ds/
 
 ## Licença
 
