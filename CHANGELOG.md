@@ -1,3 +1,10 @@
+## [0.0.2](https://github.com/KsAkira10/yukas-ds/compare/v0.0.1...v0.0.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **docs:** Navbar como subseção de Componentes e links alinhados ([2159659](https://github.com/KsAkira10/yukas-ds/commit/215965905140dc25327fea5a9a7f0fd92f64eeb7))
+
 ## [0.0.1](https://github.com/KsAkira10/yukas-ds/compare/v0.0.0...v0.0.1) (2026-12-18)
 
 
