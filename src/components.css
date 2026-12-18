@@ -97,3 +97,5 @@ body{background-image:radial-gradient(rgba(20,101,110,.045) 1px,transparent 1.4p
 .ak-section--alt{background-image:radial-gradient(rgba(214,69,36,.05) 1.2px,transparent 1.6px);background-size:26px 26px}
 input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
 .ak-header{border-block-end:2px dashed color-mix(in srgb,var(--bengara-400) 45%,transparent)}
+
+.ak-icon-moon{display:none}[data-theme=dark] .ak-icon-sun{display:none}[data-theme=dark] .ak-icon-moon{display:inline-flex}
