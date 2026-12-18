@@ -1,6 +1,6 @@
 /* ============================================================
    YuKAS DS — Design Tokens v0.1
-   Paleta inspirada nas cores Pantone:
+   Paleta inspirada na paisagem costeira de Okinawa:
    - 2026 Cloud Dancer  #F0EEE9  (base / calma)
    - 2027 Aqua Splash   #85CFD2  (acento / fluidez)
    Primária: teal profundo derivado do Aqua Splash (contraste AA)
@@ -90,7 +90,7 @@
 
 /* --- Céu (terceira cor de apoio: azul do céu) --- */
 :root{
-  --sky-100:#E8EFF7; --sky-200:#CBDCEC; --sky-300:#98B4D4; /* Cerulean, Pantone 2000 */
+  --sky-100:#E8EFF7; --sky-200:#CBDCEC; --sky-300:#98B4D4; /* Cerulean */
   --sky-400:#7298C2; --sky-500:#4F78A8;
 }
 
@@ -190,7 +190,7 @@ li+li{margin-block-start:var(--space-1)}
   transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast)}
 .ak-btn--primary{background:var(--primary);color:var(--on-primary)}
 .ak-btn--primary:hover{background:var(--primary-hover)}
-.ak-btn--ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.ak-btn--ghost{background:transparent;color:var(--text);border-color:color-mix(in srgb,var(--text) 38%,transparent)}
 .ak-btn--ghost:hover{border-color:var(--primary);color:var(--primary)}
 .ak-btn--accent{background:var(--accent);color:var(--ink-950)}
 .ak-btn--accent:hover{background:var(--aqua-200)}
@@ -232,7 +232,8 @@ li+li{margin-block-start:var(--space-1)}
 .ak-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding-block:var(--space-3)}
 .ak-logo{white-space:nowrap;font-weight:var(--weight-black);font-size:var(--text-lg);color:var(--text);text-decoration:none}
 .ak-logo .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ak-nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0;padding:0}
+.ak-nav ul{display:flex;align-items:center;gap:var(--space-5);list-style:none;margin:0;padding:0}
+.ak-nav ul li,.ak-navbar__links li{margin:0}
 .ak-nav ul a{color:var(--text-muted);text-decoration:none;font-size:.95rem}
 .ak-nav ul a:hover{color:var(--text)}
 .ak-nav{flex-wrap:nowrap}.ak-nav-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
@@ -283,7 +284,7 @@ input,select,textarea{border-radius:.9rem 1.2rem .9rem 1.2rem}
 /* Navbar: barra de navegação que nunca quebra o layout */
 .ak-navbar{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-4);min-height:64px}
 .ak-navbar__brand{flex:none;white-space:nowrap}
-.ak-navbar__links{display:flex;flex-wrap:nowrap;gap:var(--space-4);list-style:none;margin:0;padding:0;overflow:hidden}
+.ak-navbar__links{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-4);list-style:none;margin:0;padding:0;overflow:hidden}
 .ak-navbar__actions{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin-inline-start:auto;flex:none}
 @media(max-width:900px){.ak-navbar__links{display:none}}
 

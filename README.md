@@ -24,9 +24,9 @@ Ou só os tokens:
 
 A paisagem de Okinawa em cores:
 
-- **Cerulean** (Pantone 2000) — o céu
-- **Cloud Dancer** (Pantone 2026) — a nuvem que dança
-- **Aqua Splash** (Pantone 2027) — a água
+- **Cerulean** — o céu
+- **Cloud Dancer** — a nuvem que dança
+- **Aqua Splash** — a água
 - **Bengara** — o vermelho do Castelo de Shuri
 
 Estilo **Ryukyu/Bingata orgânico**: textura de papel washi, formas orgânicas, sombra quente e costura tracejada. Nada de Material.
