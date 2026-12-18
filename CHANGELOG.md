@@ -1,3 +1,10 @@
+## [0.0.4](https://github.com/KsAkira10/yukas-ds/compare/v0.0.3...v0.0.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* remove referências à Pantone ([c1d7455](https://github.com/KsAkira10/yukas-ds/commit/c1d74550c96c33b0f28b767ca40f46645ce8ef78))
+
 ## [0.0.3](https://github.com/KsAkira10/yukas-ds/compare/v0.0.2...v0.0.3) (2026-12-18)
 
 
